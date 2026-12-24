@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cours de M. Chlihi</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;700;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 :root{
   --bg:#f6f2ea; --surface:#fffdf9; --ink:#1b2231; --muted:#66707f; --line:#e7dfd1;
@@ -20,27 +21,27 @@
   }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
 body.locked{overflow:hidden}
 html[lang="ar"] body{font-family:Tajawal,"Segoe UI",system-ui,sans-serif;font-size:17px}
 button,input,a{font:inherit;color:inherit}
 [hidden]{display:none!important}
-.wrap{max-width:760px;margin:0 auto;padding-block:20px 56px;padding-inline:18px}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 56px;padding-inline:16px}
 
 .topbar{display:flex;justify-content:flex-end}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px}
 .lang button{border:0;background:transparent;border-radius:999px;padding:5px 14px;cursor:pointer;font-weight:700;font-size:13px;color:var(--muted)}
 .lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
 
-.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 28px;margin-top:12px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:28px 24px;margin-top:12px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff}
 .hero .eyebrow{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.hero h1{margin:8px 0 0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:34px;line-height:1.15}
+.hero h1{margin:8px 0 0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:32px;line-height:1.15}
 html[lang="ar"] .hero h1{font-family:Tajawal,sans-serif;font-weight:800}
 .hero p{margin:10px 0 0;opacity:.88}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chips span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
 
-.section-title{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;margin:32px 0 14px}
+.section-title{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;margin:30px 0 14px}
 html[lang="ar"] .section-title{font-family:Tajawal,sans-serif;font-weight:800}
 .levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (max-width:440px){.levels{grid-template-columns:1fr}}
@@ -52,13 +53,13 @@ html[lang="ar"] .level .name{font-family:Tajawal,sans-serif;font-weight:800}
 .level .lock{font-size:13px;color:var(--muted)}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
-.panel{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
+.panel{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.panel-head h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700}
+.panel-head h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:23px;font-weight:700}
 html[lang="ar"] .panel-head h2{font-family:Tajawal,sans-serif;font-weight:800}
 .close{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:14px;font-weight:600}
 .subj-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.tab{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 8px;cursor:pointer;font-weight:700;font-size:14px}
+.tab{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 6px;cursor:pointer;font-weight:700;font-size:14px}
 .tab[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .subj-tabs .tab[data-s="maths"][aria-pressed="true"]{background:var(--math);border-color:var(--math)}
 .subj-tabs .tab[data-s="physique"][aria-pressed="true"]{background:var(--phys);border-color:var(--phys)}
@@ -68,7 +69,7 @@ html[lang="ar"] .panel-head h2{font-family:Tajawal,sans-serif;font-weight:800}
 .hint{text-align:center;color:var(--muted);padding:30px 14px;margin-top:18px;border:1px dashed var(--line);border-radius:16px}
 
 .doc-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-.doc-title-btn{width:100%;text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.doc-title-btn{width:100%;text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .doc-title-btn:hover{border-color:var(--amber)}
 .doc-main{display:flex;flex-direction:column;gap:4px;min-width:0}
 .doc-kicker{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
@@ -85,7 +86,7 @@ html[lang="ar"] .doc-badge{color:var(--ink)}
 @media (max-width:520px){.week-cols{grid-template-columns:1fr}}
 .week-cols h3{font-size:14px;margin:0 0 8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--amber)}
 
-.enrol{margin-top:34px;border-radius:24px;padding:24px;background:var(--amber-soft);border:1px solid var(--line)}
+.enrol{margin-top:32px;border-radius:24px;padding:22px;background:var(--amber-soft);border:1px solid var(--line)}
 .enrol h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700}
 html[lang="ar"] .enrol h2{font-family:Tajawal,sans-serif;font-weight:800}
 .enrol p{margin:8px 0 0;font-size:15px}
@@ -104,31 +105,63 @@ html[lang="ar"] .dialog h3{font-family:Tajawal,sans-serif;font-weight:800}
 .err{color:#b3412e;font-size:14px;min-height:1.4em;margin:8px 0 0}
 
 /* عارض الدرس والتمارين */
-.doc-overlay{position:fixed;inset:0;background:rgba(10,14,24,.75);display:flex;align-items:center;justify-content:center;padding:12px;z-index:30}
-.doc-modal{--acc:#1d3566;background:var(--bg);color:var(--ink);width:100%;max-width:860px;max-height:94vh;border-radius:24px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
-.doc-toolbar{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.doc-toolbar-title{margin:0;font-size:17px;font-weight:700;min-width:0}
+.doc-overlay{position:fixed;inset:0;background:rgba(10,14,24,.75);display:flex;align-items:center;justify-content:center;padding:10px;z-index:30}
+.doc-modal{--acc:#1d3566;background:var(--bg);color:var(--ink);width:100%;max-width:860px;max-height:94vh;border-radius:22px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.doc-toolbar{background:var(--surface);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.doc-toolbar-title{margin:0;font-size:16px;font-weight:700;min-width:0}
 .doc-actions{display:flex;gap:8px;flex-wrap:wrap}
-.act-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.act-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer}
 .act-btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
-.doc-viewer{padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
-.pdf-page{background:#ffffff;color:#182030;border-radius:8px;padding:30px 34px;box-shadow:0 8px 28px rgba(15,23,42,.12);border:1px solid #e4decb}
-.pdf-page-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:18px;border-bottom:3px solid var(--acc);font-size:13px;color:#526074;font-weight:700}
+.act-btn.pdf{background:var(--amber);color:#fff;border-color:var(--amber)}
+.doc-viewer{padding:14px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:18px}
+.pdf-page{background:#ffffff;color:#182030;border-radius:8px;padding:24px 22px;box-shadow:0 8px 28px rgba(15,23,42,.12);border:1px solid #e4decb;min-width:0}
+.pdf-page-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:14px;border-bottom:3px solid var(--acc);font-size:13px;color:#526074;font-weight:700}
 .pdf-page-body{font-size:16px;line-height:1.7}
-.pdf-page-foot{margin-top:22px;padding-top:10px;border-top:1px solid #e5e7eb;font-size:12px;color:#64748b;text-align:end}
-.ln{display:block;white-space:pre-wrap;word-wrap:break-word;color:#182030}
+.pdf-page-foot{margin-top:18px;padding-top:10px;border-top:1px solid #e5e7eb;font-size:12px;color:#64748b;text-align:end}
+@media (min-width:600px){.pdf-page{padding:30px 34px}}
+
+/* أسطر الصفحات القديمة */
+.ln{display:block;white-space:pre-wrap;color:#182030}
 .ln-gap{height:8px}
-.ln-title{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:21px;color:var(--acc);border-bottom:2px solid var(--acc);padding:6px 0;margin:4px 0 12px;white-space:pre-wrap}
+.ln-title{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;color:var(--acc);border-bottom:2px solid var(--acc);padding:6px 0;margin:4px 0 12px;white-space:pre-wrap}
 html[lang="ar"] .ln-title{font-family:Tajawal,sans-serif;font-weight:800}
 .ln-bullet{display:block;white-space:pre-wrap;font-weight:600;color:var(--acc);margin-top:8px;padding-inline-start:12px;border-inline-start:4px solid var(--acc)}
-.ln-formula{display:block;white-space:pre-wrap;font-family:"Courier New",Consolas,monospace;font-size:15px;background:#f1f4fa;color:#1d3566;border-radius:6px;padding:3px 10px;margin:2px 0}
-.ln-sub{display:block;white-space:pre-wrap;color:#334155;padding-inline-start:18px}
+.ln-formula{display:block;white-space:pre-wrap;font-family:"Courier New",Consolas,monospace;font-size:15px;background:#f1f4fa;color:#1d3566;border-radius:6px;padding:3px 10px;margin:2px 0;overflow-x:auto}
+.ln-sub{display:block;white-space:pre-wrap;color:#334155;padding-inline-start:16px}
 .ln-ex{display:block;white-space:pre-wrap;color:#b45309;font-weight:700;margin-top:10px}
 .ln-sign{display:block;color:#64748b;font-size:12px;font-style:italic;margin-top:12px}
-.sol{margin-top:4px}
-.sol>summary{cursor:pointer;list-style:none;display:inline-block;margin:0 0 10px;padding:9px 16px;border-radius:12px;background:#17876a;color:#fff;font-weight:700}
+
+/* عناصر الدرس العلمي */
+.b-h{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:4px;margin:18px 0 8px}
+html[lang="ar"] .b-h{font-family:Tajawal,sans-serif;font-weight:800}
+.b-sub{font-size:16px;font-weight:700;color:#182030;margin:12px 0 4px}
+.b-p{margin:6px 0;color:#182030;line-height:1.7}
+.b-eq{font-family:"Cambria Math","Courier New",monospace;background:#f1f4fa;color:#1d3566;border-radius:8px;padding:10px 14px;margin:8px 0;white-space:pre-wrap;overflow-x:auto;font-size:16px;text-align:center}
+.b-box{border-inline-start:5px solid var(--acc);background:#fafbff;border-radius:8px;padding:10px 14px;margin:10px 0}
+.b-box-t{font-weight:700;color:var(--acc);margin-bottom:4px}
+.b-box-x{color:#182030;white-space:pre-wrap}
+.b-ul{margin:6px 0;padding-inline-start:22px;color:#182030}
+.b-ul li{margin:4px 0}
+.b-tabwrap{overflow-x:auto;margin:10px 0;text-align:center}
+.b-tab{border-collapse:collapse;margin:0 auto;font-family:"Cambria Math","Courier New",monospace;font-size:15px;color:#182030}
+.b-tab td,.b-tab th{border:1.5px solid var(--acc);padding:8px 14px;text-align:center;min-width:46px}
+.b-tab th{background:#f1f4fa}
+.b-note{background:#fff7ed;border:1px solid #f5c48a;color:#7c3d05;border-radius:8px;padding:8px 12px;margin:8px 0}
+.exo{border:1px solid #d9dee8;border-radius:12px;padding:12px 14px;margin:14px 0 6px;color:#182030}
+.exo-h{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
+.badge{font-size:12px;padding:3px 10px;border-radius:999px;color:#fff;font-weight:700}
+.lv-facile{background:#17876a}
+.lv-moyen{background:#d97a22}
+.lv-difficile{background:#b3412e}
+.exo-x{margin-top:6px;white-space:pre-wrap}
+.sol{margin:4px 0 12px}
+.sol>summary{cursor:pointer;list-style:none;display:inline-block;margin:6px 0;padding:8px 14px;border-radius:12px;background:#17876a;color:#fff;font-weight:700}
 .sol>summary::-webkit-details-marker{display:none}
 .sol[open]>summary{background:#0f6b53}
+.sol-body{margin-top:8px;white-space:pre-wrap;line-height:1.7;background:#f0f8f4;border-radius:10px;padding:10px 14px;color:#182030}
+
+/* نسخة PDF مخفية خارج الشاشة */
+.pdf-export{position:absolute;top:0;left:0;width:720px;background:#fff;color:#182030;z-index:-1;padding:10px}
 
 @media print{
   body>*:not(.doc-overlay){display:none!important}
@@ -139,7 +172,11 @@ html[lang="ar"] .ln-title{font-family:Tajawal,sans-serif;font-weight:800}
   .pdf-page{box-shadow:none;border:none;page-break-after:always;break-after:page}
   .sol>summary{display:none}
 }
-@media (max-width:520px){.pdf-page{padding:22px 18px}}
+@media (max-width:600px){
+  .doc-overlay{padding:0}
+  .doc-modal{max-height:100vh;max-height:100dvh;border-radius:0;border:none}
+  .doc-viewer{padding:10px}
+}
 </style>
 </head>
 <body>
@@ -204,7 +241,8 @@ html[lang="ar"] .ln-title{font-family:Tajawal,sans-serif;font-weight:800}
     <div class="doc-toolbar">
       <h3 class="doc-toolbar-title" id="docModalTitle"></h3>
       <div class="doc-actions">
-        <button type="button" class="act-btn primary" id="printBtn" data-t="printDoc"></button>
+        <button type="button" class="act-btn pdf" id="pdfBtn" data-t="dlPdf"></button>
+        <button type="button" class="act-btn" id="printBtn" data-t="printDoc"></button>
         <button type="button" class="act-btn" id="closeDocBtn" data-t="closeDoc"></button>
       </div>
     </div>
@@ -214,16 +252,13 @@ html[lang="ar"] .ln-title{font-family:Tajawal,sans-serif;font-weight:800}
 
 <script>
 // ===== Réglages à modifier =====
-// Codes des niveaux : à changer avant de partager le lien.
 const LEVELS = [
   { id: "c3", code: "3001", fr: "3e année du collège", ar: "الثالثة إعدادي" },
   { id: "tc", code: "5001", fr: "Tronc commun",        ar: "الجذع المشترك" },
   { id: "b1", code: "1001", fr: "1re année du bac",    ar: "الأولى باكالوريا" },
   { id: "b2", code: "1002", fr: "2e année du bac",     ar: "الثانية باكالوريا" },
 ];
-// Numéro WhatsApp au format international, sans + ni espaces.
 const WHATSAPP = "212671395900";
-// Texte du tarif (à compléter).
 const PRICE = { fr: "Tarifs : à préciser par M. Chlihi", ar: "الأثمنة: سيحددها الأستاذ الشليحي" };
 
 // ===== Textes =====
@@ -240,11 +275,12 @@ const T = {
     wrongCode: "Code incorrect. Réessayez.",
     weekCur: "Semaine en cours", weekNext: "Semaine prochaine",
     noWeek: "Pas encore de programme", noLessons: "Pas encore de cours", noHomework: "Pas encore d'exercices", noVideos: "Pas encore de vidéos",
-    seeVideo: "▶ Voir la vidéo", openDoc: "📄 Ouvrir", seeSol: "▼ Voir le corrigé détaillé",
+    seeVideo: "▶ Voir la vidéo", openDoc: "📄 Ouvrir", seeSol: "▼ Voir la solution",
     pageWord: "Page", ofWord: "sur", authorSig: "M. Chlihi",
-    printDoc: "🖨 Imprimer / Enregistrer en PDF", closeDoc: "✕ Fermer",
+    dlPdf: "⬇ Télécharger PDF", printDoc: "🖨 Imprimer", closeDoc: "✕ Fermer",
     enrolTitle: "Inscription", enrolText: "Vous voulez rejoindre les cours ? Écrivez-nous sur WhatsApp.",
     enrolBtn: "Écrire sur WhatsApp", price: PRICE.fr,
+    lvFacile: "Facile", lvMoyen: "Moyen", lvDifficile: "Difficile",
   },
   ar: {
     eyebrow: "فضاء التلاميذ", heroTitle: "دروس الأستاذ الشليحي",
@@ -258,11 +294,12 @@ const T = {
     wrongCode: "الرمز غير صحيح، حاول من جديد.",
     weekCur: "الأسبوع الحالي", weekNext: "الأسبوع المقبل",
     noWeek: "لا يوجد برنامج بعد", noLessons: "لا توجد دروس بعد", noHomework: "لا توجد تمارين بعد", noVideos: "لا توجد فيديوهات بعد",
-    seeVideo: "▶ شاهد الفيديو", openDoc: "📄 فتح", seeSol: "▼ الحل المفصل",
+    seeVideo: "▶ شاهد الفيديو", openDoc: "📄 فتح", seeSol: "▼ عرض الحل",
     pageWord: "صفحة", ofWord: "من", authorSig: "الأستاذ الشليحي",
-    printDoc: "🖨 طباعة / حفظ PDF", closeDoc: "✕ إغلاق",
+    dlPdf: "⬇ تحميل PDF", printDoc: "🖨 طباعة", closeDoc: "✕ إغلاق",
     enrolTitle: "التسجيل", enrolText: "تريد الالتحاق بالدروس؟ راسلنا عبر واتساب.",
     enrolBtn: "راسل على واتساب", price: PRICE.ar,
+    lvFacile: "سهل", lvMoyen: "متوسط", lvDifficile: "صعب",
   },
 };
 
@@ -270,10 +307,9 @@ const SUBJECTS = ["maths", "physique", "chimie"];
 const SUBJ_COLOR = { maths: "#6a48cf", physique: "#2a6db5", chimie: "#17876a" };
 
 // ===== Contenu =====
-// week : programme (current = semaine en cours, next = semaine prochaine)
-// lessons / homework : { fr, pages: [texte de chaque page] }
-//   une page dont le titre contient « Corrigé » est repliée automatiquement
-// videos : { fr, url }
+// Chaque page est une liste de blocs : h (titre), sub, p, eq (formule), box (définition / théorème),
+// list (liste), table (tableau), note (remarque), exo (exercice avec niveau), sol (solution repliée).
+// Les anciennes pages en texte (phys / chimie) restent affichées telles quelles.
 const DATA = {
   tc: {
     maths: {
@@ -283,115 +319,113 @@ const DATA = {
       },
       lessons: [
         {
-          fr: "Cours : Équations et inéquations du premier degré à une inconnue",
-          pages: [
-`Page 1 — Équation du premier degré (ax + b = 0)
-
-• Définition : toute équation qui peut s'écrire ax + b = 0, où x est l'inconnue réelle et a, b sont des réels.
-
-• Cas général (a ≠ 0) :
-  ax + b = 0  ⇔  ax = −b  ⇔  x = −b / a
-  L'ensemble des solutions est S = { −b / a }.
-
-• Cas particuliers (a = 0) :
-  - Si b = 0 : 0·x = 0 est toujours vrai ⇒ S = ℝ.
-  - Si b ≠ 0 : 0·x = −b est impossible ⇒ S = ∅.
-
-Préparé par M. Chlihi`,
-`Page 2 — Inéquation du premier degré et tableau de signes
-
-• Étude du signe de ax + b (a ≠ 0) :
-  - Si a > 0 : ax + b < 0 pour x < −b/a, et ax + b > 0 pour x > −b/a.
-  - Si a < 0 : ax + b > 0 pour x < −b/a, et ax + b < 0 pour x > −b/a.
-
-• Méthode pratique :
-  1) Chercher les valeurs qui annulent chaque facteur.
-  2) Dresser un tableau de signes clair.
-  3) Lire l'intervalle correspondant à l'inégalité (<, ≤, >, ≥).
-  4) Pour un quotient A(x)/B(x), exclure les valeurs qui annulent B(x) (valeurs interdites).
-
-Préparé par M. Chlihi`,
-          ],
+          fr: "Équations et inéquations du premier degré",
+          pages: [[
+            { t: "h", x: "1. Équation du premier degré à une inconnue" },
+            { t: "box", title: "Définition", x: "Une équation du premier degré s'écrit ax + b = 0, où a et b sont des réels donnés et x l'inconnue réelle." },
+            { t: "h", x: "2. Résolution" },
+            { t: "eq", x: "ax + b = 0   ⇔   ax = −b" },
+            { t: "list", items: [
+              "Si a ≠ 0 : x = −b / a, donc S = { −b / a }.",
+              "Si a = 0 et b = 0 : tous les réels sont solutions, S = ℝ.",
+              "Si a = 0 et b ≠ 0 : aucune solution, S = ∅.",
+            ]},
+            { t: "h", x: "3. Inéquation du premier degré" },
+            { t: "p", x: "On étudie le signe de f(x) = ax + b avec a ≠ 0. La racine est x₀ = −b / a." },
+            { t: "table", head: true, rows: [
+              ["x", "−∞", "x₀ = −b/a", "+∞"],
+              ["signe de f(x)", "signe de −a", "0", "signe de a"],
+            ]},
+            { t: "box", title: "Règle", x: "Si a > 0, f(x) est négative avant x₀ et positive après x₀.\nSi a < 0, les signes sont inversés." },
+            { t: "h", x: "4. Quotient" },
+            { t: "eq", x: "A(x) / B(x) ≥ 0   avec   B(x) ≠ 0" },
+            { t: "p", x: "On étudie le signe de A(x) et de B(x) séparément, puis on applique la règle des signes. Les valeurs qui annulent B(x) sont exclues de S." },
+            { t: "note", x: "Ne jamais multiplier une inégalité par un nombre négatif sans changer son sens." },
+          ]],
         },
         {
-          fr: "Cours : Équations, inéquations et systèmes à deux inconnues",
-          pages: [
-`Page 1 — Équation et inéquation à deux inconnues dans ℝ²
-
-• Équation d'une droite : ax + by + c = 0.
-  Les solutions sont des couples (x ; y) formant une droite (D).
-  Exemple : 2x − y + 4 = 0  ⇔  y = 2x + 4  ⇒  S = { (x ; 2x + 4) / x ∈ ℝ }.
-
-• Inéquation à deux inconnues (ex. : 2x − y − 2 < 0) :
-  1) Tracer la droite frontière (D) : 2x − y − 2 = 0.
-  2) Tester un point hors de (D), par exemple O(0 ; 0) : 0 − 0 − 2 < 0 (vrai) ⇒ demi-plan contenant O.
-  3) Si l'inégalité est stricte (< ou >), la droite (D) est exclue ; si elle est large (≤ ou ≥), elle est incluse.
-
-Préparé par M. Chlihi`,
-`Page 2 — Systèmes de deux équations à deux inconnues
-
-• Système { ax + by = c ; a'x + b'y = c' } :
-  - Méthode par substitution : isoler une inconnue puis remplacer dans l'autre équation.
-  - Méthode par combinaison linéaire : multiplier pour éliminer une inconnue par addition ou soustraction.
-  - Méthode des déterminants : Δ = ab' − a'b.
-    • Si Δ ≠ 0 : couple unique x = (cb' − c'b)/Δ et y = (ac' − a'c)/Δ.
-    • Si Δ = 0 : soit aucune solution, soit une infinité.
-  - Méthode graphique : point d'intersection des deux droites.
-
-Préparé par M. Chlihi`,
-          ],
+          fr: "Systèmes de deux équations à deux inconnues",
+          pages: [[
+            { t: "h", x: "1. Définition" },
+            { t: "eq", x: "{  a x + b y = c\n{  a'x + b'y = c'" },
+            { t: "p", x: "Le couple (x ; y) est solution si et seulement s'il vérifie les deux équations." },
+            { t: "h", x: "2. Méthode des déterminants" },
+            { t: "p", x: "Déterminant du système :" },
+            { t: "table", rows: [
+              ["a", "b"],
+              ["a'", "b'"],
+            ]},
+            { t: "eq", x: "Δ = ab' − a'b\nΔx = cb' − c'b\nΔy = ac' − a'c" },
+            { t: "box", title: "Théorème", x: "Si Δ ≠ 0 : le système a une solution unique\n    x = Δx / Δ     et     y = Δy / Δ\nS = { (x ; y) }" },
+            { t: "list", items: [
+              "Si Δ = 0 et (Δx ≠ 0 ou Δy ≠ 0) : S = ∅ (les droites sont parallèles et distinctes).",
+              "Si Δ = Δx = Δy = 0 : S est une infinité de couples (droites confondues).",
+            ]},
+            { t: "h", x: "3. Exemple" },
+            { t: "eq", x: "{  2x + 3y = 7\n{   x −  y = −1" },
+            { t: "p", x: "Δ = 2·(−1) − 1·3 = −5 ≠ 0.   Δx = 7·(−1) − (−1)·3 = −4.   Δy = 2·(−1) − 1·7 = −9." },
+            { t: "eq", x: "x = −4 / −5 = 4/5      y = −9 / −5 = 9/5      S = { (4/5 ; 9/5) }" },
+            { t: "note", x: "Vérification : 2·(4/5) + 3·(9/5) = 7 et 4/5 − 9/5 = −1." },
+          ]],
+        },
+        {
+          fr: "Inéquations à deux inconnues",
+          pages: [[
+            { t: "h", x: "1. Droite frontière et demi-plan" },
+            { t: "box", title: "Définition", x: "Une inéquation à deux inconnues est de la forme ax + by + c < 0 (ou >, ≤, ≥).\nSes solutions forment un demi-plan limité par la droite (D) : ax + by + c = 0." },
+            { t: "h", x: "2. Méthode" },
+            { t: "list", items: [
+              "Tracer la droite (D) : en pointillés si l'inégalité est stricte (< ou >), en trait plein si elle est large (≤ ou ≥).",
+              "Choisir un point test hors de (D), par exemple O(0 ; 0) si possible.",
+              "Si le point test vérifie l'inéquation, la solution est le demi-plan qui le contient ; sinon c'est l'autre demi-plan.",
+              "Hachurer la zone solution.",
+            ]},
+            { t: "h", x: "3. Exemple" },
+            { t: "eq", x: "2x − y − 2 < 0   ⇔   y > 2x − 2" },
+            { t: "p", x: "Test O(0 ; 0) : 0 − 0 − 2 = −2 < 0, vrai. La solution est donc le demi-plan contenant O, situé au-dessus de la droite y = 2x − 2, droite exclue." },
+            { t: "h", x: "4. Système d'inéquations" },
+            { t: "p", x: "L'ensemble des solutions d'un système d'inéquations est l'intersection des demi-plans correspondants." },
+          ]],
         },
       ],
       homework: [
         {
-          fr: "Série d'exercices corrigés : Équations et inéquations",
-          pages: [
-`Page 1 — Équations du premier degré et factorisation
-
-• Exercice 1 : Résoudre dans ℝ : −2x + 22 = 0.
-• Exercice 2 : Résoudre dans ℝ : 3(2x + 5) = 6x − 1.
-• Exercice 3 : Résoudre dans ℝ : 4(x − 2) = 6x − 2(x + 4).
-• Exercice 4 : Factoriser puis résoudre : (2x + 3)² − (2x + 3)(x − 4) = 0.
-• Exercice 5 : Résoudre dans ℝ : x² − 100 = 0.
-
-Préparé par M. Chlihi`,
-`Page 2 — Inéquations et quotients
-
-• Exercice 6 : Résoudre dans ℝ : (3 − 6x)(x + 2) > 0.
-• Exercice 7 : Résoudre dans ℝ : (2 − 6x) / (3x − 2) ≤ 0 (préciser la valeur interdite).
-
-Préparé par M. Chlihi`,
-`Page 3 — Corrigé détaillé (Exercices 1 à 7)
-
-• Ex. 1 : −2x = −22 ⇒ x = 11  ⇒  S = { 11 }.
-• Ex. 2 : 6x + 15 = 6x − 1 ⇒ 0·x = −16 (impossible)  ⇒  S = ∅.
-• Ex. 3 : 4x − 8 = 4x − 8 ⇒ 0 = 0 (toujours vrai)  ⇒  S = ℝ.
-• Ex. 4 : (2x + 3)(x + 7) = 0 ⇒ x = −3/2 ou x = −7  ⇒  S = { −7 ; −3/2 }.
-• Ex. 5 : (x − 10)(x + 10) = 0  ⇒  S = { −10 ; 10 }.
-• Ex. 6 : Racines 1/2 et −2 ; produit > 0 sur ]−2 ; 1/2[.
-• Ex. 7 : Valeur interdite x = 2/3 ; racine 1/3 ; quotient ≤ 0 sur ]−∞ ; 1/3] ∪ ]2/3 ; +∞[.
-
-Préparé par M. Chlihi`,
-          ],
+          fr: "Série 1 : équations et inéquations du premier degré",
+          pages: [[
+            { t: "exo", n: "Exercice 1", lvl: "facile", x: "Résoudre dans ℝ : 3x − 6 = 0" },
+            { t: "sol", x: "3x = 6, donc x = 2.  S = {2}." },
+            { t: "exo", n: "Exercice 2", lvl: "facile", x: "Résoudre dans ℝ : 5x + 2 = 3x − 8" },
+            { t: "sol", x: "2x = −10, donc x = −5.  S = {−5}." },
+            { t: "exo", n: "Exercice 3", lvl: "moyen", x: "Résoudre dans ℝ : 3(2x + 5) = 6x − 1" },
+            { t: "sol", x: "6x + 15 = 6x − 1, donc 15 = −1 : impossible.  S = ∅." },
+            { t: "exo", n: "Exercice 4", lvl: "moyen", x: "Résoudre dans ℝ : −3x + 6 ≤ 0" },
+            { t: "sol", x: "−3x ≤ −6. En divisant par −3, le sens change : x ≥ 2.  S = [2 ; +∞[." },
+            { t: "exo", n: "Exercice 5", lvl: "difficile", x: "Résoudre dans ℝ : (x − 1)(2x + 4) ≥ 0" },
+            { t: "sol", x: "Les facteurs s'annulent en x = 1 et x = −2.\nPour x < −2 : (−)(−) = +.   Entre −2 et 1 : (−)(+) = −.   Pour x > 1 : (+)(+) = +.\nS = ]−∞ ; −2] ∪ [1 ; +∞[." },
+            { t: "exo", n: "Exercice 6", lvl: "difficile", x: "Résoudre dans ℝ : (2 − 6x) / (3x − 2) ≤ 0 (préciser les valeurs interdites)." },
+            { t: "sol", x: "Valeur interdite : x = 2/3.  Racine du numérateur : x = 1/3.\nPour x < 1/3 : quotient négatif.  Entre 1/3 et 2/3 : positif.  Pour x > 2/3 : négatif.\nS = ]−∞ ; 1/3] ∪ ]2/3 ; +∞[." },
+            { t: "exo", n: "Exercice 7", lvl: "moyen", x: "Un père a 3 fois l'âge de son fils. Dans 10 ans, il aura 2 fois l'âge de son fils. Quel est l'âge de chacun ?\n(Poser f = âge du fils.)" },
+            { t: "sol", x: "3f + 10 = 2(f + 10)  ⇒  3f + 10 = 2f + 20  ⇒  f = 10.\nLe fils a 10 ans, le père a 30 ans.\nVérification : dans 10 ans, 40 = 2 × 20." },
+          ]],
         },
         {
-          fr: "Série d'exercices corrigés : Systèmes et équations à 2 inconnues",
-          pages: [
-`Page 1 — Énoncés des exercices
-
-• Exercice 8 : Résoudre dans ℝ² le système : { 3x + y = 5 ; 2x − 3y = −4 }.
-• Exercice 9 : Problème — Une course réunit 64 enfants sur des vélos (2 roues) ou des tricycles (3 roues). On compte 151 roues au total. Combien y a-t-il de vélos et de tricycles ?
-• Exercice 10 : Résoudre dans ℝ² : 2x − y + 1 = 2y − 2x + 5.
-
-Préparé par M. Chlihi`,
-`Page 2 — Corrigé détaillé
-
-• Ex. 8 : y = 5 − 3x ⇒ 2x − 3(5 − 3x) = −4 ⇒ 11x = 11 ⇒ x = 1 et y = 2  ⇒  S = { (1 ; 2) }.
-• Ex. 9 : V + T = 64 et 2V + 3T = 151. Or V = 64 − T ⇒ 128 + T = 151 ⇒ T = 23 tricycles et V = 41 vélos.
-• Ex. 10 : 4x − 3y − 4 = 0 ⇒ x = (3/4)y + 1  ⇒  S = { ( (3/4)y + 1 ; y ) / y ∈ ℝ }.
-
-Préparé par M. Chlihi`,
-          ],
+          fr: "Série 2 : systèmes de deux équations à deux inconnues",
+          pages: [[
+            { t: "exo", n: "Exercice 1", lvl: "facile", x: "Résoudre dans ℝ² : { x + y = 5 ; x − y = 1 }" },
+            { t: "sol", x: "Par addition : 2x = 6, donc x = 3, puis y = 2.  S = {(3 ; 2)}." },
+            { t: "exo", n: "Exercice 2", lvl: "facile", x: "Résoudre dans ℝ² : { 2x − y = 3 ; x + y = 6 }" },
+            { t: "sol", x: "Par addition : 3x = 9, donc x = 3, puis y = 3.  S = {(3 ; 3)}." },
+            { t: "exo", n: "Exercice 3", lvl: "moyen", x: "Résoudre dans ℝ² : { 3x + y = 5 ; 2x − 3y = −4 }" },
+            { t: "sol", x: "y = 5 − 3x, donc 2x − 3(5 − 3x) = −4, soit 11x = 11.  x = 1, y = 2.  S = {(1 ; 2)}." },
+            { t: "exo", n: "Exercice 4", lvl: "moyen", x: "Résoudre par la méthode des déterminants : { 2x + 3y = 7 ; x − y = −1 }" },
+            { t: "sol", x: "Δ = −5, Δx = −4, Δy = −9.  x = 4/5, y = 9/5.  S = {(4/5 ; 9/5)}." },
+            { t: "exo", n: "Exercice 5", lvl: "difficile", x: "Résoudre dans ℝ² : { 2x − 4y = 6 ; −x + 2y = −3 }. Que remarque-t-on ?" },
+            { t: "sol", x: "La 1re équation donne x − 2y = 3 ; la 2e donne x − 2y = 3 aussi.\nLes deux équations sont équivalentes : Δ = 0 et Δx = Δy = 0.\nS = { (2y + 3 ; y) / y ∈ ℝ } : une infinité de solutions." },
+            { t: "exo", n: "Exercice 6", lvl: "difficile", x: "Résoudre dans ℝ² : { x + 2y = 4 ; 2x + 4y = 7 }" },
+            { t: "sol", x: "Δ = 1·4 − 2·2 = 0, mais Δx = 4·4 − 7·2 = 2 ≠ 0.\nLes droites sont parallèles et distinctes : S = ∅." },
+            { t: "exo", n: "Exercice 7", lvl: "difficile", x: "Une course réunit 64 enfants sur des vélos (2 roues) ou des tricycles (3 roues). On compte 151 roues au total. Combien y a-t-il de vélos et de tricycles ?\n(Poser V = nombre de vélos, T = nombre de tricycles.)" },
+            { t: "sol", x: "V + T = 64 et 2V + 3T = 151.\nV = 64 − T ⇒ 128 − 2T + 3T = 151 ⇒ T = 23 et V = 41.\n41 vélos et 23 tricycles.\nVérification : 41·2 + 23·3 = 151 roues." },
+          ]],
         },
       ],
       videos: [],
@@ -513,13 +547,13 @@ Préparé par M. Chlihi`,
 
 • Démocrite (Ve s. av. J.-C.) : la matière est composée de particules indivisibles (atomes) séparées par du vide.
 • Aristote : défense de la matière continue et des 4 éléments (terre, eau, air, feu).
-• John Dalton (1803) : la matière est formée d'atomes ; les atomes d'un même élément sont identiques.
+• John Dalton (1803) : matière formée d'atomes ; atomes d'un même élément identiques.
 • J.J. Thomson (1897–1904) : découverte de l'électron (charge négative) et modèle du « plum-pudding ».
 
 Préparé par M. Chlihi`,
 `Page 2 — Rutherford, Bohr, Chadwick et modèle actuel
 
-• Ernest Rutherford (1911) : expérience de la feuille d'or ; noyau positif très petit et dense ; atome lacunaire (rA / rN ≈ 10⁵).
+• Ernest Rutherford (1911) : expérience de la feuille d'or ; noyau positif très petit et dense ; structure lacunaire (rA / rN ≈ 10⁵).
 • Niels Bohr (1913) : électrons répartis sur des orbites ou couches déterminées.
 • James Chadwick (1932) : découverte du neutron.
 • Modèle actuel : noyau chargé positivement entouré d'un nuage électronique (Schrödinger).
@@ -662,7 +696,7 @@ $("codeForm").addEventListener("submit", (e) => {
   if (!pendingLevel) return;
   if ($("codeInput").value.trim() === pendingLevel.code) {
     state.level = pendingLevel.id;
-    state.subject = null;               // l'élève choisit d'abord la matière
+    state.subject = null;
     state.section = "lessons";
     closeCodeDialog();
     openPanel();
@@ -671,7 +705,7 @@ $("codeForm").addEventListener("submit", (e) => {
   }
 });
 
-// ----- Panneau du niveau : matières, puis sections -----
+// ----- Panneau du niveau -----
 function openPanel() {
   const lv = LEVELS.find((l) => l.id === state.level);
   if (!lv) return;
@@ -766,7 +800,7 @@ function renderContent() {
   box.appendChild(wrap);
 }
 
-// ----- Mise en forme colorée d'une page -----
+// ----- Affichage d'une page -----
 function lineEl(raw) {
   const line = raw.replace(/\s+$/, "");
   if (!line.trim()) return el("div", "ln-gap");
@@ -780,7 +814,52 @@ function lineEl(raw) {
   return el("div", cls, line);
 }
 
-function buildPage(txt, idx, total, title) {
+function blockEl(b) {
+  switch (b.t) {
+    case "h": return el("h4", "b-h", b.x);
+    case "sub": return el("h5", "b-sub", b.x);
+    case "p": return el("p", "b-p", b.x);
+    case "eq": return el("div", "b-eq", b.x);
+    case "note": return el("div", "b-note", b.x);
+    case "box": {
+      const d = el("div", "b-box");
+      d.append(el("div", "b-box-t", b.title || ""), el("div", "b-box-x", b.x));
+      return d;
+    }
+    case "list": {
+      const u = el("ul", "b-ul");
+      b.items.forEach((i) => u.appendChild(el("li", null, i)));
+      return u;
+    }
+    case "table": {
+      const wrap = el("div", "b-tabwrap");
+      const t = el("table", "b-tab");
+      b.rows.forEach((r, ri) => {
+        const row = el("tr");
+        r.forEach((c) => row.appendChild(el(b.head && ri === 0 ? "th" : "td", null, c)));
+        t.appendChild(row);
+      });
+      wrap.appendChild(t);
+      return wrap;
+    }
+    case "exo": {
+      const d = el("div", "exo");
+      const h = el("div", "exo-h");
+      const lvlText = { facile: tr("lvFacile"), moyen: tr("lvMoyen"), difficile: tr("lvDifficile") }[b.lvl] || "";
+      h.append(el("span", null, b.n), el("span", "badge lv-" + b.lvl, lvlText));
+      d.append(h, el("div", "exo-x", b.x));
+      return d;
+    }
+    case "sol": {
+      const det = el("details", "sol");
+      det.append(el("summary", null, tr("seeSol")), el("div", "sol-body", b.x));
+      return det;
+    }
+    default: return el("p", "b-p", b.x || "");
+  }
+}
+
+function buildPage(page, idx, total, title) {
   const sheet = el("article", "pdf-page");
   const head = el("div", "pdf-page-head");
   head.append(
@@ -788,7 +867,11 @@ function buildPage(txt, idx, total, title) {
     el("span", null, tr("pageWord") + " " + (idx + 1) + " " + tr("ofWord") + " " + total)
   );
   const body = el("div", "pdf-page-body");
-  txt.split("\n").forEach((line) => body.appendChild(lineEl(line)));
+  if (typeof page === "string") {
+    page.split("\n").forEach((line) => body.appendChild(lineEl(line)));
+  } else {
+    page.forEach((b) => body.appendChild(blockEl(b)));
+  }
   sheet.append(head, body, el("div", "pdf-page-foot", tr("authorSig")));
   return sheet;
 }
@@ -804,9 +887,10 @@ function openDocModal(doc, kind) {
   const viewer = $("docViewer");
   viewer.replaceChildren();
   const pages = doc.pages || [];
-  pages.forEach((txt, idx) => {
-    const sheet = buildPage(txt, idx, pages.length, title);
-    if (/corrig/i.test(txt.split("\n")[0])) {
+  pages.forEach((page, idx) => {
+    const sheet = buildPage(page, idx, pages.length, title);
+    // Anciennes pages en texte : le corrigé est replié automatiquement
+    if (typeof page === "string" && /corrig/i.test(page.split("\n")[0])) {
       const det = el("details", "sol");
       det.appendChild(el("summary", null, tr("seeSol")));
       det.appendChild(sheet);
@@ -826,9 +910,41 @@ function closeDoc() {
   document.body.classList.remove("locked");
   currentDoc = null;
 }
+
+// ----- Télécharger en PDF -----
+function downloadPdf() {
+  if (!currentDoc) return;
+  if (typeof html2pdf === "undefined") { window.print(); return; }
+
+  // Copie hors écran avec toutes les solutions ouvertes
+  const holder = el("div", "pdf-export");
+  $("docViewer").querySelectorAll(":scope > *").forEach((n) => {
+    const c = n.cloneNode(true);
+    c.querySelectorAll("details").forEach((d) => { d.open = true; });
+    c.querySelectorAll("summary").forEach((s) => { s.style.display = "none"; });
+    holder.appendChild(c);
+  });
+  document.body.appendChild(holder);
+
+  const base = (currentDoc.fr || "cours").replace(/[^\p{L}\p{N}]+/gu, "_").slice(0, 60) || "cours";
+  const done = () => holder.remove();
+  html2pdf()
+    .set({
+      margin: 10,
+      filename: base + ".pdf",
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+      pagebreak: { mode: ["css", "legacy"], avoid: [".pdf-page", ".b-box", ".exo", "table"] },
+    })
+    .from(holder)
+    .save()
+    .then(done, done);
+}
+
 $("closeDocBtn").onclick = closeDoc;
 $("printBtn").onclick = () => window.print();
-// Ouvre les corrigés avant l'impression pour qu'ils apparaissent dans le PDF
+$("pdfBtn").onclick = downloadPdf;
 window.addEventListener("beforeprint", () => document.querySelectorAll("details.sol").forEach((d) => { d.open = true; }));
 $("docOverlay").addEventListener("click", (e) => { if (e.target === $("docOverlay")) closeDoc(); });
 document.addEventListener("keydown", (e) => {
