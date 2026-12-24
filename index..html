@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Cours de M. Chlihi</title>
+<meta name="claude:search" content="Espace élèves de M. Chlihi pour les mathématiques, la physique et la chimie, de la 3e année du collège au 2e bac. Cours, exercices corrigés et programme de la semaine, avec code secret par niveau.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f6f2ea; --surface:#fffdf9; --ink:#1b2231; --muted:#66707f; --line:#e7dfd1;
+  --navy:#1d3566; --navy-2:#2c4a85; --amber:#d97a22; --amber-soft:#fbe9d4;
+  --math:#6a48cf; --phys:#2a6db5; --chem:#17876a;
+  --danger:#b3412e; --wa:#128c4a;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11161f; --surface:#19202d; --ink:#eef1f7; --muted:#9aa4b6; --line:#2a3345;
+    --navy:#1d3566; --navy-2:#2c4a85; --amber:#f0a25a; --amber-soft:#3a2c1b;
+    --math:#b7a2f7; --phys:#8dbdf2; --chem:#5fd3ae; --wa:#25c46b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11161f; --surface:#19202d; --ink:#eef1f7; --muted:#9aa4b6; --line:#2a3345;
+  --navy:#1d3566; --navy-2:#2c4a85; --amber:#f0a25a; --amber-soft:#3a2c1b;
+  --math:#b7a2f7; --phys:#8dbdf2; --chem:#5fd3ae; --wa:#25c46b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+html[lang="ar"] body{font-family:Tajawal,"Segoe UI",system-ui,sans-serif;font-size:17px}
+button,input,a{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 56px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+.topbar{display:flex;justify-content:flex-end}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px}
+.lang button{border:0;background:transparent;border-radius:999px;padding:5px 14px;cursor:pointer;font-weight:700;font-size:13px;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 28px 28px;margin-top:12px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff}
+.hero::before{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--amber) 0%,transparent 70%);opacity:.55}
+.hero .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0;position:relative}
+.hero h1{position:relative;margin:8px 0 0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:34px;line-height:1.15;text-wrap:balance}
+html[lang="ar"] .hero h1{font-family:Tajawal,sans-serif;font-weight:800}
+.hero p{position:relative;margin:10px 0 0;opacity:.88;max-width:52ch}
+.chips{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
+
+.section-title{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;margin:32px 0 14px}
+html[lang="ar"] .section-title{font-family:Tajawal,sans-serif;font-weight:800}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.level{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 18px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.level:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:0 8px 24px rgba(29,53,102,.10)}
+.level .num{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.level .name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:21px;line-height:1.2}
+html[lang="ar"] .level .name{font-family:Tajawal,sans-serif;font-weight:800}
+.level .lock{font-size:13px;color:var(--muted)}
+.level:focus-visible,.btn:focus-visible,.tab:focus-visible,.close:focus-visible,.lang button:focus-visible,input:focus-visible,summary:focus-visible,.doc-title-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (max-width:440px){.levels{grid-template-columns:1fr}}
+
+.panel{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-head h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700}
+html[lang="ar"] .panel-head h2{font-family:Tajawal,sans-serif;font-weight:800}
+.close{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:14px;font-weight:600}
+.subj-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.tab{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 8px;cursor:pointer;font-weight:600;font-size:14px}
+.tab[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.subj-tabs .tab[data-s="maths"][aria-pressed="true"]{background:var(--math);border-color:var(--math);color:#fff}
+.subj-tabs .tab[data-s="physique"][aria-pressed="true"]{background:var(--phys);border-color:var(--phys);color:#fff}
+.subj-tabs .tab[data-s="chimie"][aria-pressed="true"]{background:var(--chem);border-color:var(--chem);color:#fff}
+.sec-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.sec-tabs .tab:last-child{grid-column:1/-1}
+
+.doc-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.doc-title-btn{
+  width:100%;text-align:start;background:var(--bg);border:1px solid var(--line);
+  border-radius:16px;padding:16px 18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  transition:transform .15s,border-color .15s,box-shadow .15s;
+}
+.doc-title-btn:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:0 6px 18px rgba(29,53,102,.08)}
+.doc-main{display:flex;flex-direction:column;gap:4px}
+.doc-kicker{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.doc-heading{font-size:17px;font-weight:700;color:var(--ink)}
+.doc-badge{
+  flex-shrink:0;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);color:var(--navy);
+}
+
+.item{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg)}
+.item h3{margin:0;font-size:17px;font-weight:700;text-wrap:balance}
+.item .meta{margin-top:8px;font-size:13px;color:var(--muted)}
+.item a{display:inline-block;margin-top:8px;color:var(--navy);font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:30px 14px;border:1px dashed var(--line);border-radius:16px;margin-top:18px}
+.week-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media (max-width:520px){.week-cols{grid-template-columns:1fr}}
+.week-cols h3{font-size:14px;margin:0 0 8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--amber)}
+.week-cols .empty{margin-top:0}
+
+.enrol{margin-top:34px;border-radius:24px;padding:24px;background:var(--amber-soft);border:1px solid var(--line)}
+.enrol h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700}
+html[lang="ar"] .enrol h2{font-family:Tajawal,sans-serif;font-weight:800}
+.enrol p{margin:8px 0 0;color:var(--ink);font-size:15px}
+.enrol .btn-wa{display:inline-block;margin-top:14px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:14px}
+.enrol .price{margin-top:10px;font-size:14px;color:var(--muted)}
+
+.overlay{position:fixed;inset:0;background:rgba(10,14,24,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.dialog{background:var(--surface);border-radius:22px;padding:26px;max-width:380px;width:100%;border:1px solid var(--line)}
+.dialog h3{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700}
+html[lang="ar"] .dialog h3{font-family:Tajawal,sans-serif;font-weight:800}
+.dialog p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.dialog input{width:100%;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-size:20px;letter-spacing:.3em;text-align:center}
+.dialog .row{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;border:0;border-radius:14px;padding:12px 14px;background:var(--amber);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--danger);font-size:14px;min-height:1.4em;margin:8px 0 0}
+
+/* عارض الوثيقة / صفحات الدرس والتمارين كـ PDF */
+.doc-overlay{
+  position:fixed;inset:0;background:rgba(10,14,24,.75);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;z-index:30;overflow-y:auto;
+}
+.doc-modal{
+  background:var(--bg);color:var(--ink);
+  width:100%;max-width:860px;max-height:92vh;
+  border-radius:24px;border:1px solid var(--line);
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.doc-toolbar{
+  background:var(--surface);border-bottom:1px solid var(--line);
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.doc-toolbar-title{margin:0;font-size:17px;font-weight:700}
+.doc-actions{display:flex;gap:8px;flex-wrap:wrap}
+.act-btn{
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:12px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;
+}
+.act-btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.act-btn.pdf{background:var(--amber);color:#fff;border-color:var(--amber)}
+
+.doc-viewer{padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+.pdf-page{
+  background:#ffffff;color:#182030;
+  border-radius:6px;padding:34px 38px;
+  box-shadow:0 8px 28px rgba(15,23,42,.12);
+  border:1px solid #e4decb;
+  min-height:460px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.pdf-page-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:12px;margin-bottom:20px;
+  border-bottom:2px solid #1d3566;font-size:13px;color:#526074;font-weight:600;
+}
+.pdf-page-body{font-size:16px;line-height:1.75;white-space:pre-wrap}
+.pdf-page-body h4{margin:0 0 12px;font-size:20px;color:#1d3566}
+.pdf-sol-box{
+  margin-top:16px;padding:14px 16px;border-radius:10px;
+  background:#f4f7fb;border-inline-start:4px solid #17876a;color:#182030;
+}
+.pdf-sol-box strong{display:block;margin-bottom:6px;color:#17876a}
+.pdf-page-foot{
+  margin-top:24px;padding-top:12px;border-top:1px solid #e5e7eb;
+  display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#64748b;
+}
+
+@media print{
+  body > *:not(.doc-overlay){display:none!important}
+  .doc-overlay{position:static;background:none;padding:0;overflow:visible}
+  .doc-modal{max-height:none;box-shadow:none;border:none;border-radius:0}
+  .doc-toolbar{display:none!important}
+  .doc-viewer{padding:0;overflow:visible}
+  .pdf-page{box-shadow:none;border:none;page-break-after:always;break-after:page;min-height:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="lang" role="group" aria-label="Langue">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow" data-t="eyebrow"></p>
+    <h1 data-t="heroTitle"></h1>
+    <p data-t="heroSub"></p>
+    <div class="chips"><span data-t="chipMath"></span><span data-t="chipPhys"></span><span data-t="chipChem"></span></div>
+  </header>
+
+  <h2 class="section-title" data-t="chooseLevel"></h2>
+  <div class="levels" id="levels"></div>
+
+  <section class="panel" id="panel" hidden>
+    <div class="panel-head">
+      <h2 id="panelTitle"></h2>
+      <button class="close" id="lockBtn" data-t="quit"></button>
+    </div>
+    <div class="subj-tabs" id="subjTabs" role="group"></div>
+    <div class="sec-tabs" id="sectionTabs" role="group">
+      <button class="tab" data-k="week" aria-pressed="true" data-t="secWeek"></button>
+      <button class="tab" data-k="lessons" aria-pressed="false" data-t="secLessons"></button>
+      <button class="tab" data-k="homework" aria-pressed="false" data-t="secHomework"></button>
+      <button class="tab" data-k="videos" aria-pressed="false" data-t="secVideos"></button>
+    </div>
+    <div id="content"></div>
+  </section>
+
+  <section class="enrol">
+    <h2 data-t="enrolTitle"></h2>
+    <p data-t="enrolText"></p>
+    <p class="price" data-t="price"></p>
+    <a class="btn-wa" id="waLink" href="https://wa.me/" target="_blank" rel="noopener" data-t="enrolBtn"></a>
+  </section>
+</div>
+
+<!-- نافذة الرمز السري -->
+<div class="overlay" id="overlay" hidden>
+  <form class="dialog" id="codeForm" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <h3 id="dlgTitle"></h3>
+    <p data-t="codeHint"></p>
+    <input id="codeInput" inputmode="numeric" autocomplete="off" aria-label="code">
+    <p class="err" id="codeErr"></p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="cancelBtn" data-t="cancel"></button>
+      <button type="submit" class="btn" data-t="enter"></button>
+    </div>
+  </form>
+</div>
+
+<!-- نافذة عرض الدرس / التمارين كوثيقة PDF متعددة الصفحات -->
+<div class="doc-overlay" id="docOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+  <div class="doc-modal">
+    <div class="doc-toolbar">
+      <h3 class="doc-toolbar-title" id="docModalTitle"></h3>
+      <div class="doc-actions">
+        <button type="button" class="act-btn pdf" id="downloadPdfBtn" data-t="dlPdf"></button>
+        <button type="button" class="act-btn primary" id="printPdfBtn" data-t="printDoc"></button>
+        <button type="button" class="act-btn" id="closeDocBtn" data-t="closeDoc"></button>
+      </div>
+    </div>
+    <div class="doc-viewer" id="docViewer"></div>
+  </div>
+</div>
+
+<script>
+const LEVELS = [
+  { id: "c3",  code: "3001", fr: "3e année du collège", ar: "الثالثة إعدادي" },
+  { id: "tc",  code: "5001", fr: "Tronc commun",        ar: "الجذع المشترك" },
+  { id: "b1",  code: "1001", fr: "1re année du bac",    ar: "الأولى باكالوريا" },
+  { id: "b2",  code: "1002", fr: "2e année du bac",     ar: "الثانية باكالوريا" },
+];
+const WHATSAPP = "212671395900";
+const PRICE = { fr: "Tarifs : à préciser par M. Chlihi", ar: "الأثمنة: سيحددها الأستاذ الشليحي" };
+
+const T = {
+  fr: {
+    eyebrow: "Espace élèves", heroTitle: "Cours de M. Chlihi",
+    heroSub: "Mathématiques, physique et chimie, de la 3e année du collège au 2e bac.",
+    chipMath: "Mathématiques", chipPhys: "Physique", chipChem: "Chimie",
+    chooseLevel: "Choisissez votre niveau", quit: "Quitter",
+    secWeek: "Programme de la semaine", secLessons: "Cours", secHomework: "Exercices", secVideos: "Vidéos utiles",
+    subjMaths: "Mathématiques", subjPhys: "Physique", subjChem: "Chimie",
+    codeHint: "Entrez le code secret que M. Chlihi vous a remis.", cancel: "Annuler", enter: "Entrer",
+    wrongCode: "Code incorrect. Réessayez.", lockText: "🔒 Entrer le code",
+    weekCur: "Semaine en cours", weekNext: "Semaine prochaine",
+    noWeek: "Pas encore de programme", noLessons: "Pas encore de cours", noHomework: "Pas encore d'exercices", noVideos: "Pas encore de vidéos",
+    seeVideo: "▶ Voir la vidéo", seeSol: "Correction détaillée", levelWord: "Niveau",
+    enrolTitle: "Inscription", enrolText: "Vous voulez rejoindre les cours ? Écrivez-nous sur WhatsApp.",
+    enrolBtn: "Écrire sur WhatsApp", price: PRICE.fr,
+    openDoc: "📄 Ouvrir / PDF", dlPdf: "⬇ Télécharger PDF", printDoc: "🖨 Imprimer / Enregistrer PDF", closeDoc: "✕ Fermer",
+    pageWord: "Page", ofWord: "sur", authorSig: "M. Chlihi",
+  },
+  ar: {
+    eyebrow: "فضاء التلاميذ", heroTitle: "دروس الأستاذ الشليحي",
+    heroSub: "الرياضيات والفيزياء والكيمياء، من الثالثة إعدادي حتى الثانية باكالوريا.",
+    chipMath: "الرياضيات", chipPhys: "الفيزياء", chipChem: "الكيمياء",
+    chooseLevel: "اختر مستواك", quit: "خروج",
+    secWeek: "برنامج الأسبوع", secLessons: "الدروس", secHomework: "التمارين", secVideos: "فيديوهات مفيدة",
+    subjMaths: "الرياضيات", subjPhys: "الفيزياء", subjChem: "الكيمياء",
+    codeHint: "أدخل الرمز السري الذي أعطاك إياه الأستاذ.", cancel: "إلغاء", enter: "دخول",
+    wrongCode: "الرمز غير صحيح، حاول من جديد.", lockText: "🔒 أدخل الرمز",
+    weekCur: "الأسبوع الحالي", weekNext: "الأسبوع المقبل",
+    noWeek: "لا يوجد برنامج بعد", noLessons: "لا توجد دروس بعد", noHomework: "لا توجد تمارين بعد", noVideos: "لا توجد فيديوهات بعد",
+    seeVideo: "▶ شاهد الفيديو", seeSol: "الحل المفصل", levelWord: "المستوى",
+    enrolTitle: "التسجيل", enrolText: "تريد الالتحاق بالدروس؟ راسلنا عبر واتساب.",
+    enrolBtn: "راسل على واتساب", price: PRICE.ar,
+    openDoc: "📄 فتح / PDF", dlPdf: "⬇ تحميل PDF", printDoc: "🖨 طباعة / حفظ PDF", closeDoc: "✕ إغلاق",
+    pageWord: "صفحة", ofWord: "من", authorSig: "الأستاذ الشليحي",
+  },
+};
+
+const SUBJECTS = ["maths", "physique", "chimie"];
+
+/* كل درس أو سلسلة تمارين مقسمة إلى صفحات منسقة (من صفحتين إلى خمس صفحات) */
+const DATA = {
+  tc: {
+    maths: {
+      week: {
+        current: [{ fr: "Équations, inéquations et systèmes", when: "Vendredi 25/12 · 17h00 → 18h30" }],
+        next: [],
+      },
+      lessons: [
+        {
+          fr: "Cours : Équations et inéquations du premier degré à une inconnue",
+          pages: [
+            "Page 1 — Équation du premier degré (ax + b = 0)\n\n" +
+            "• Définition : Toute équation pouvant s'écrire sous la forme ax + b = 0, où x est l'inconnue réelle et a, b sont des réels.\n\n" +
+            "• Cas général (a ≠ 0) :\n" +
+            "  ax + b = 0  ⇔  ax = −b  ⇔  x = −b / a.\n" +
+            "  L'ensemble des solutions est S = { −b / a }.\n\n" +
+            "• Cas particuliers (a = 0) :\n" +
+            "  - Si b = 0 : 0·x = 0 est toujours vrai ⇒ S = ℝ.\n" +
+            "  - Si b ≠ 0 : 0·x = −b est impossible ⇒ S = ∅.\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Inéquation du premier degré et tableau de signes\n\n" +
+            "• Étude du signe de ax + b (a ≠ 0) :\n" +
+            "  - Si a > 0 : ax + b < 0 pour x < −b/a et ax + b > 0 pour x > −b/a.\n" +
+            "  - Si a < 0 : ax + b > 0 pour x < −b/a et ax + b < 0 pour x > −b/a.\n\n" +
+            "• Méthode pratique :\n" +
+            "  1) Rechercher les valeurs qui annulent chaque facteur.\n" +
+            "  2) Dresser un tableau de signes clair.\n" +
+            "  3) Lire l'intervalle correspondant à l'inégalité (<, ≤, >, ≥).\n" +
+            "  4) Pour un quotient A(x)/B(x), exclure toujours les valeurs annulant B(x) (valeurs interdites).\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+        {
+          fr: "Cours : Équations, inéquations et systèmes à deux inconnues",
+          pages: [
+            "Page 1 — Équation et inéquation à deux inconnues dans ℝ²\n\n" +
+            "• Équation d'une droite : ax + by + c = 0.\n" +
+            "  Les solutions sont des couples (x ; y) formant une droite (D).\n" +
+            "  Exemple : 2x − y + 4 = 0  ⇔  y = 2x + 4  ⇒  S = { (x ; 2x + 4) / x ∈ ℝ }.\n\n" +
+            "• Inéquation à deux inconnues (ex. : 2x − y − 2 < 0) :\n" +
+            "  1) Tracer la droite frontière (D) : 2x − y − 2 = 0.\n" +
+            "  2) Tester un point hors de (D), par exemple O(0 ; 0) : 0 − 0 − 2 < 0 (vrai) ⇒ demi-plan contenant O.\n" +
+            "  3) Si l'inégalité est stricte (< ou >), la droite (D) est exclue ; si elle est large (≤ ou ≥), elle est incluse.\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Systèmes de deux équations à deux inconnues\n\n" +
+            "• Système { ax + by = c ; a'x + b'y = c' } :\n" +
+            "  - Méthode par substitution : isoler une inconnue puis remplacer dans l'autre équation.\n" +
+            "  - Méthode par combinaison linéaire : multiplier pour éliminer une inconnue par addition ou soustraction.\n" +
+            "  - Méthode des déterminants : Δ = ab' − a'b.\n" +
+            "    • Si Δ ≠ 0 : couple unique x = (cb' − c'b)/Δ et y = (ac' − a'c)/Δ.\n" +
+            "    • Si Δ = 0 : soit aucune solution, soit une infinité.\n" +
+            "  - Méthode graphique : point d'intersection des deux droites.\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+      ],
+      homework: [
+        {
+          fr: "Série d'exercices corrigés : Équations et inéquations",
+          pages: [
+            "Page 1 — Équations du premier degré et factorisation\n\n" +
+            "• Exercice 1 : Résoudre dans ℝ : −2x + 22 = 0.\n" +
+            "• Exercice 2 : Résoudre dans ℝ : 3(2x + 5) = 6x − 1.\n" +
+            "• Exercice 3 : Résoudre dans ℝ : 4(x − 2) = 6x − 2(x + 4).\n" +
+            "• Exercice 4 : Factoriser puis résoudre : (2x + 3)² − (2x + 3)(x − 4) = 0.\n" +
+            "• Exercice 5 : Résoudre dans ℝ : x² − 100 = 0.\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Inéquations et quotients\n\n" +
+            "• Exercice 6 : Résoudre dans ℝ : (3 − 6x)(x + 2) > 0.\n" +
+            "• Exercice 7 : Résoudre dans ℝ : (2 − 6x) / (3x − 2) ≤ 0 (préciser la valeur interdite).\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 3 — Corrigé détaillé (Exercices 1 à 7)\n\n" +
+            "• Ex. 1 : −2x = −22 ⇒ x = 11  ⇒  S = { 11 }.\n" +
+            "• Ex. 2 : 6x + 15 = 6x − 1 ⇒ 0·x = −16 (impossible)  ⇒  S = ∅.\n" +
+            "• Ex. 3 : 4x − 8 = 4x − 8 ⇒ 0 = 0 (toujours vrai)  ⇒  S = ℝ.\n" +
+            "• Ex. 4 : (2x + 3)(x + 7) = 0 ⇒ x = −3/2 ou x = −7  ⇒  S = { −7 ; −3/2 }.\n" +
+            "• Ex. 5 : (x − 10)(x + 10) = 0  ⇒  S = { −10 ; 10 }.\n" +
+            "• Ex. 6 : Racines 1/2 et −2 ; produit > 0 sur ]−2 ; 1/2[.\n" +
+            "• Ex. 7 : Valeur interdite x = 2/3 ; racine 1/3 ; quotient ≤ 0 sur ]−∞ ; 1/3] ∪ ]2/3 ; +∞[.\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+        {
+          fr: "Série d'exercices corrigés : Systèmes et équations à 2 inconnues",
+          pages: [
+            "Page 1 — Énoncés des exercices\n\n" +
+            "• Exercice 8 : Résoudre dans ℝ² le système : { 3x + y = 5 ; 2x − 3y = −4 }.\n" +
+            "• Exercice 9 : Problème — Une course réunit 64 enfants sur des vélos (2 roues) ou des tricycles (3 roues). On compte 151 roues au total. Combien y a-t-il de vélos et de tricycles ?\n" +
+            "• Exercice 10 : Résoudre dans ℝ² : 2x − y + 1 = 2y − 2x + 5.\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Corrigé détaillé\n\n" +
+            "• Ex. 8 : y = 5 − 3x ⇒ 2x − 3(5 − 3x) = −4 ⇒ 11x = 11 ⇒ x = 1 et y = 2  ⇒  S = { (1 ; 2) }.\n" +
+            "• Ex. 9 : V + T = 64 et 2V + 3T = 151. Or V = 64 − T ⇒ 128 + T = 151 ⇒ T = 23 tricycles et V = 41 vélos.\n" +
+            "• Ex. 10 : 4x − 3y − 4 = 0 ⇒ x = (3/4)y + 1  ⇒  S = { ( (3/4)y + 1 ; y ) / y ∈ ℝ }.\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+      ],
+    },
+
+    physique: {
+      week: {
+        current: [
+          {
+            fr: "Équilibre d'un corps solide soumis à 2 forces ou à plusieurs forces",
+            when: "Mercredi · Programme Tronc Commun",
+          },
+        ],
+        next: [],
+      },
+      lessons: [
+        {
+          fr: "Cours : Équilibre d'un corps solide soumis à 2 forces (Archimède & ressort)",
+          pages: [
+            "Page 1 — Poussée d'Archimède\n\n" +
+            "• Définition : Action mécanique exercée par un fluide (masse volumique ρ) sur un solide de volume immergé Vim.\n\n" +
+            "• Caractéristiques de la poussée d'Archimède (Fa) :\n" +
+            "  - Point d'application : centre d'inertie du fluide déplacé.\n" +
+            "  - Droite d'action : verticale.\n" +
+            "  - Sens : vers le haut.\n" +
+            "  - Intensité : Fa = ρ × Vim × g  (ρ en kg/m³, Vim en m³, g en N/kg).\n\n" +
+            "• Remarque : Dans l'air (ρ ≈ 1,3 kg/m³), la poussée d'Archimède est souvent négligeable.\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Tension d'un ressort et équilibre sous 2 forces\n\n" +
+            "• Tension d'un ressort (T) :\n" +
+            "  T = k × |ΔL| = k × |Lf − Li|, où k est la constante de raideur (en N/m) et |ΔL| l'allongement/raccourcissement (en m).\n\n" +
+            "• Condition d'équilibre d'un solide soumis à 2 forces (F₁ et F₂) :\n" +
+            "  1) Les deux forces ont la même droite d'action.\n" +
+            "  2) Elles ont des sens opposés et la même intensité : F₁ = F₂.\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+        {
+          fr: "Cours : Équilibre d'un corps solide soumis à 3 forces ou à n forces",
+          pages: [
+            "Page 1 — Équilibre sous 3 forces non parallèles\n\n" +
+            "• Pour qu'un solide soumis à trois forces non parallèles (F₁, F₂, F₃) soit en équilibre, il faut :\n" +
+            "  1) Leurs droites d'action soient coplanaires et concourantes (se coupent en un même point).\n" +
+            "  2) La somme vectorielle des trois forces soit nulle : F₁ + F₂ + F₃ = 0.\n\n" +
+            "• Interprétation graphique : Les vecteurs forces mis bout à bout forment un triangle fermé.\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Équilibre sous n forces et projection analytique\n\n" +
+            "• Cas général de n forces non parallèles à l'équilibre :\n" +
+            "  ∑ Fext = 0.\n\n" +
+            "• Projection sur un repère orthogonal (O, X, Y) :\n" +
+            "  - Somme des projections sur (OX) : ∑ Fx = 0.\n" +
+            "  - Somme des projections sur (OY) : ∑ Fy = 0.\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+      ],
+      homework: [
+        {
+          fr: "Série d'exercices corrigés : Poussée d'Archimède et ressorts",
+          pages: [
+            "Page 1 — Énoncés (Sphères, mercure et ressort)\n\n" +
+            "• Ex. 1 : Deux sphères de rayon r = 20 cm (bois ρ = 700 kg/m³ ; acier ρ = 7800 kg/m³) dans l'eau (ρeau = 1000 kg/m³, g = 10 N/kg). Calculer P, Fa (immergées), flotter ou non, et fraction immergée.\n" +
+            "• Ex. 2 : Boule de fer (d₁ = 7,25) dans du mercure (d₂ = 13,6). Montrer qu'elle est partiellement immergée et calculer V₁ / V (volume émergé / volume total).\n" +
+            "• Ex. 3 : Ressort (k = 50 N/m) portant une masse m = 500 g à l'équilibre (g = 10 N/kg). Calculer P et ΔL.\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Corrigé détaillé (Exercices 1 à 3)\n\n" +
+            "• Ex. 1 : V = (4/3)π(0,20)³ ≈ 0,0335 m³.\n" +
+            "  P(bois) ≈ 235 N ; P(acier) ≈ 2 610 N ; Fa(eau) ≈ 335 N.\n" +
+            "  Seul le bois flotte : Vim / V = 700 / 1000 = 0,70 (70 %).\n" +
+            "• Ex. 2 : d₁ < d₂ ⇒ partiellement immergée. Vim / V = 7,25 / 13,6 ≈ 0,533 ⇒ V₁ / V ≈ 0,467 (46,7 %).\n" +
+            "• Ex. 3 : P = 0,5 × 10 = 5 N ; ΔL = 5 / 50 = 0,10 m = 10 cm.\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+        {
+          fr: "Série d'exercices corrigés : Équilibre sous 3 forces",
+          pages: [
+            "Page 1 — Énoncés (Nœud, deux fils, bille et disque)\n\n" +
+            "• Ex. 4 : Nœud portant m = 500 g, fil à α = 60° (gauche), ressort à β = 30° (droite) allongé de ΔL = 5 cm (g = 10 N/kg). Calculer k, T_ressort et T_fil.\n" +
+            "• Ex. 5 : Masse m = 200 g tenue par fil f₁ (30° avec verticale) et fil f₂ horizontal (g = 10 N/kg). Calculer F₁ et F₂.\n" +
+            "• Ex. 6 : Bille de poids P = 2,5 N, fil à 65° avec la verticale, ressort horizontal (L₀ = 10 cm, k = 250 N/m). Calculer T, F_ressort, x et longueur finale.\n" +
+            "• Ex. 7 : Disque m = 300 g, tension ressort T₁ = 4 N, fil T₂ (g = 10 N/kg). Identifier les forces et déterminer T₂ et son angle.\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Corrigé détaillé (Exercices 4 à 7)\n\n" +
+            "• Ex. 4 : T_ressort = 2,5 N ⇒ k = 2,5 / 0,05 = 50 N/m ; T_fil ≈ 4,33 N.\n" +
+            "• Ex. 5 : P = 2 N ; F₁ = 2 / cos30° ≈ 2,31 N ; F₂ = 2,31 × sin30° ≈ 1,15 N.\n" +
+            "• Ex. 6 : T = 2,5 / cos65° ≈ 5,92 N ; F ≈ 5,36 N ; x ≈ 2,14 cm ⇒ L ≈ 12,1 cm.\n" +
+            "• Ex. 7 : P = 3 N ; T₂ = √(4² + 3²) = 5 N ; tan θ = 4/3 ⇒ θ ≈ 53°.\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+      ],
+    },
+
+    chimie: {
+      week: { current: [], next: [] },
+      lessons: [
+        {
+          fr: "Cours : Évolution historique du modèle de l'atome",
+          pages: [
+            "Page 1 — De l'Antiquité à Dalton et Thomson\n\n" +
+            "• Démocrite (Ve s. av. J.-C.) : la matière est composée de particules indivisibles (atomes) séparées par du vide.\n" +
+            "• Aristote : défense de la matière continue et des 4 éléments (terre, eau, air, feu).\n" +
+            "• John Dalton (1803) : matière formée d'atomes ; atomes d'un même élément identiques.\n" +
+            "• J.J. Thomson (1897–1904) : découverte de l'électron (charge négative) et modèle du « plum-pudding ».\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Rutherford, Bohr, Chadwick et modèle actuel\n\n" +
+            "• Ernest Rutherford (1911) : expérience de la feuille d'or ; noyau positif très petit et dense ; structure lacunaire (rA / rN ≈ 10⁵).\n" +
+            "• Niels Bohr (1913) : électrons répartis sur des orbites/couches déterminées.\n" +
+            "• James Chadwick (1932) : découverte du neutron.\n" +
+            "• Modèle actuel : noyau chargé positivement entouré d'un nuage électronique (Schrödinger).\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+        {
+          fr: "Cours : Structure de l'atome, ions, isotopes et répartition électronique",
+          pages: [
+            "Page 1 — Constituants, symbole A_Z X, masse et taille\n\n" +
+            "• Électron (e⁻) : q = −e = −1,6·10⁻¹⁹ C ; m ≈ 9,1·10⁻³¹ kg.\n" +
+            "• Proton (p) : q = +e = +1,6·10⁻¹⁹ C ; m ≈ 1,673·10⁻²⁷ kg.\n" +
+            "• Neutron (n) : q = 0 C ; m ≈ 1,675·10⁻²⁷ kg. (Protons + neutrons = nucléons).\n" +
+            "• Symbole A_Z X : Z = numéro atomique (protons), A = nombre de nucléons, N = A − Z (neutrons).\n" +
+            "• Électroneutralité : un atome possède Z électrons.\n" +
+            "• Masse concentrée dans le noyau : m ≈ A × 1,67·10⁻²⁷ kg ; rapport rA / rN = 10⁵ (atome lacunaire).\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Isotopes, ions, élément chimique et couches K, L, M\n\n" +
+            "• Isotopes : même Z, nombres de nucléons A différents (ex. : ¹²C, ¹³C, ¹⁴C).\n" +
+            "• Ions monoatomiques : gain ou perte d'électrons (cation +, anion −) ; Z reste constant.\n" +
+            "• Élément chimique : ensemble des entités de même Z ; conservation lors des transformations chimiques.\n" +
+            "• Répartition électronique (Z ≤ 18) : K (max 2 e⁻), L (max 8 e⁻), M (max 8 e⁻), dans l'ordre K → L → M.\n" +
+            "• Couche externe : dernière couche occupée ; ses électrons sont les électrons de valence.\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+      ],
+      homework: [
+        {
+          fr: "Série d'exercices corrigés : Structure de l'atome, ions et isotopes",
+          pages: [
+            "Page 1 — Énoncés des exercices\n\n" +
+            "• Ex. 1 : Atome de chlore ³⁵₁₇Cl — Donner Z, A, N, nombre d'électrons et structure électronique.\n" +
+            "• Ex. 2 : Ion magnésium Mg²⁺ (A = 24, Z = 12) — Donner nombre d'électrons, structure électronique et N.\n" +
+            "• Ex. 3 : Isotopes ¹²C, ¹³C, ¹⁴C — Donner N de chacun, définir « isotope » et indiquer le plus abondant.\n" +
+            "• Ex. 4 : Masse approchée de ⁶³Cu (m_nucléon = 1,67·10⁻²⁷ kg) et rapport rA / rN (10⁻¹⁰ / 10⁻¹⁵).\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Corrigé détaillé (Exercices 1 à 4)\n\n" +
+            "• Ex. 1 : Z = 17, A = 35, N = 18 ; 17 électrons ; (K)² (L)⁸ (M)⁷.\n" +
+            "• Ex. 2 : 12 − 2 = 10 électrons ; (K)² (L)⁸ ; N = 24 − 12 = 12 neutrons.\n" +
+            "• Ex. 3 : N = 6, 7 et 8 ; même Z et A différent ; ¹²C (~98,9 %).\n" +
+            "• Ex. 4 : m ≈ 63 × 1,67·10⁻²⁷ ≈ 1,05·10⁻²⁵ kg ; rA / rN = 10⁵ (structure lacunaire).\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+        {
+          fr: "Série d'exercices corrigés : Couches électroniques et conservation",
+          pages: [
+            "Page 1 — Énoncés des exercices\n\n" +
+            "• Ex. 5 : Donner le nombre d'électrons et la structure électronique de Al³⁺ (Z = 13), S²⁻ (Z = 16) et F⁻ (Z = 9).\n" +
+            "• Ex. 6 : Atome de structure (K)² (L)⁸ (M)⁷ — Donner Z, la couche externe et le nombre d'électrons de valence.\n" +
+            "• Ex. 7 : Transformations du cuivre (Cu → Cu²⁺ → Cu(OH)₂ → CuO → Cu) — Que conclure sur l'élément cuivre ?\n\n" +
+            "Préparé par M. Chlihi",
+            "Page 2 — Corrigé détaillé (Exercices 5 à 7)\n\n" +
+            "• Ex. 5 : Al³⁺ : 10 e⁻, (K)²(L)⁸ ; S²⁻ : 18 e⁻, (K)²(L)⁸(M)⁸ ; F⁻ : 10 e⁻, (K)²(L)⁸.\n" +
+            "• Ex. 6 : Z = 17 (chlore) ; couche externe M ; 7 électrons de valence.\n" +
+            "• Ex. 7 : L'élément cuivre (Z = 29) est conservé tout au long des transformations chimiques.\n\n" +
+            "Préparé par M. Chlihi",
+          ],
+        },
+      ],
+    },
+  },
+};
+
+const state = { lang: "fr", level: null, subject: "maths", section: "week" };
+let currentDoc = null;
+const $ = (id) => document.getElementById(id);
+const tr = (k) => T[state.lang][k];
+
+function applyLang(lang) {
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.body.style.direction = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = tr(el.dataset.t); });
+  $("waLink").href = "https://wa.me/" + WHATSAPP;
+  buildLevels();
+  if (state.level) openPanel();
+  if (currentDoc) openDocModal(currentDoc);
+}
+
+function buildLevels() {
+  const box = $("levels");
+  box.replaceChildren();
+  LEVELS.forEach((lv, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "level";
+    const num = document.createElement("span"); num.className = "num"; num.textContent = tr("levelWord") + " " + (i + 1);
+    const name = document.createElement("span"); name.className = "name"; name.textContent = lv[state.lang];
+    const lock = document.createElement("span"); lock.className = "lock"; lock.textContent = tr("lockText");
+    b.append(num, name, lock);
+    b.onclick = () => askCode(lv);
+    box.appendChild(b);
+  });
+}
+
+let pending = null;
+function askCode(lv) {
+  pending = lv;
+  $("dlgTitle").textContent = lv[state.lang];
+  $("codeInput").value = "";
+  $("codeErr").textContent = "";
+  $("overlay").hidden = false;
+  setTimeout(() => $("codeInput").focus(), 0);
+}
+$("cancelBtn").onclick = () => { $("overlay").hidden = true; pending = null; };
+$("codeForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!pending) return;
+  if ($("codeInput").value.trim() === pending.code) {
+    state.level = pending.id;
+    state.subject = "maths"; state.section = "week";
+    $("overlay").hidden = true; pending = null;
+    openPanel();
+  } else {
+    $("codeErr").textContent = tr("wrongCode");
+  }
+});
+
+function openPanel() {
+  const lv = LEVELS.find((l) => l.id === state.level);
+  if (!lv) return;
+  $("panel").hidden = false;
+  $("panelTitle").textContent = lv[state.lang];
+  const st = $("subjTabs");
+  st.replaceChildren();
+  const subjLabels = { maths: tr("subjMaths"), physique: tr("subjPhys"), chimie: tr("subjChem") };
+  SUBJECTS.forEach((k) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab"; b.dataset.s = k; b.textContent = subjLabels[k];
+    b.setAttribute("aria-pressed", String(k === state.subject));
+    b.onclick = () => { state.subject = k; openPanel(); };
+    st.appendChild(b);
+  });
+  document.querySelectorAll("#sectionTabs .tab").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.k === state.section));
+    b.onclick = () => { state.section = b.dataset.k; openPanel(); };
+  });
+  renderContent();
+  $("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function openDocModal(doc) {
+  currentDoc = doc;
+  const title = doc[state.lang] || doc.fr;
+  $("docModalTitle").textContent = title;
+  const viewer = $("docViewer");
+  viewer.replaceChildren();
+
+  const pages = doc.pages && doc.pages.length
+    ? doc.pages
+    : [(doc["body" + (state.lang === "ar" ? "Ar" : "Fr")] || doc.bodyFr || title)];
+
+  const total = pages.length;
+  pages.forEach((pageText, idx) => {
+    const sheet = document.createElement("article");
+    sheet.className = "pdf-page";
+
+    const head = document.createElement("div");
+    head.className = "pdf-page-head";
+    head.innerHTML =
+      "<span>" + tr("heroTitle") + " · " + title + "</span>" +
+      "<span>" + tr("pageWord") + " " + (idx + 1) + " " + tr("ofWord") + " " + total + "</span>";
+
+    const body = document.createElement("div");
+    body.className = "pdf-page-body";
+    body.textContent = pageText;
+
+    const foot = document.createElement("div");
+    foot.className = "pdf-page-foot";
+    foot.innerHTML =
+      "<span>" + tr("authorSig") + "</span>" +
+      "<span>" + tr("pageWord") + " " + (idx + 1) + " / " + total + "</span>";
+
+    sheet.append(head, body, foot);
+    viewer.appendChild(sheet);
+  });
+
+  $("docOverlay").hidden = false;
+}
+
+function downloadCurrentDocPdf() {
+  if (!currentDoc) return;
+  const title = currentDoc[state.lang] || currentDoc.fr;
+  const pages = currentDoc.pages && currentDoc.pages.length
+    ? currentDoc.pages
+    : [(currentDoc["body" + (state.lang === "ar" ? "Ar" : "Fr")] || currentDoc.bodyFr || title)];
+
+  if (window.jspdf && window.jspdf.jsPDF) {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: "pt", format: "a4" });
+    const margin = 48;
+    const maxWidth = pdf.internal.pageSize.getWidth() - margin * 2;
+    const pageHeight = pdf.internal.pageSize.getHeight();
+
+    pages.forEach((pText, pIdx) => {
+      if (pIdx > 0) pdf.addPage();
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(13);
+      pdf.text("Cours de M. Chlihi - " + title, margin, 42, { maxWidth });
+
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(11);
+      const lines = pdf.splitTextToSize(pText, maxWidth);
+      pdf.text(lines, margin, 72);
+
+      pdf.setFontSize(10);
+      pdf.text("M. Chlihi  |  Page " + (pIdx + 1) + " / " + pages.length, margin, pageHeight - 28);
+    });
+
+    const safeName = (title || "document").replace(/[^\w\-]+/g, "_") + ".pdf";
+    pdf.save(safeName);
+  } else {
+    window.print();
+  }
+}
+
+function renderContent() {
+  const box = $("content");
+  box.replaceChildren();
+  const data = ((DATA[state.level] || {})[state.subject]) || {};
+  const emptyEl = (t) => { const e = document.createElement("div"); e.className = "empty"; e.textContent = t; return e; };
+
+  if (state.section === "week") {
+    const wrap = document.createElement("div"); wrap.className = "week-cols";
+    [[tr("weekCur"), data.week?.current || []], [tr("weekNext"), data.week?.next || []]].forEach(([label, list]) => {
+      const col = document.createElement("div");
+      const h = document.createElement("h3"); h.textContent = label; col.appendChild(h);
+      if (!list.length) col.appendChild(emptyEl(tr("noWeek")));
+      else list.forEach((it) => {
+        const d = document.createElement("div"); d.className = "item";
+        const ih = document.createElement("h3"); ih.textContent = it[state.lang] || it.fr; d.appendChild(ih);
+        if (it.when) { const m = document.createElement("div"); m.className = "meta"; m.textContent = "📅 " + it.when; d.appendChild(m); }
+        col.appendChild(d);
+      });
+      wrap.appendChild(col);
+    });
+    box.appendChild(wrap);
+    return;
+  }
+
+  const list = data[state.section] || [];
+  if (!list.length) {
+    const map = { lessons: "noLessons", homework: "noHomework", videos: "noVideos" };
+    box.appendChild(emptyEl(tr(map[state.section])));
+    return;
+  }
+
+  if (state.section === "videos") {
+    const items = document.createElement("div"); items.className = "doc-list";
+    list.forEach((it) => {
+      const d = document.createElement("div"); d.className = "item";
+      const h = document.createElement("h3"); h.textContent = it[state.lang] || it.fr; d.appendChild(h);
+      if (it.url) { const a = document.createElement("a"); a.href = it.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = tr("seeVideo"); d.appendChild(a); }
+      items.appendChild(d);
+    });
+    box.appendChild(items);
+    return;
+  }
+
+  /* عرض عناوين الدروس والتمارين فقط، وعند الضغط يُفتح كصفحات منسقة / PDF */
+  const docList = document.createElement("div");
+  docList.className = "doc-list";
+  const kickerLabel = state.section === "lessons" ? tr("secLessons") : tr("secHomework");
+
+  list.forEach((doc, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "doc-title-btn";
+
+    const main = document.createElement("div");
+    main.className = "doc-main";
+
+    const kicker = document.createElement("span");
+    kicker.className = "doc-kicker";
+    const pagesCount = (doc.pages && doc.pages.length) ? " · " + doc.pages.length + " " + tr("pageWord") + (doc.pages.length > 1 ? "s" : "") : "";
+    kicker.textContent = kickerLabel + " 0" + (idx + 1) + pagesCount;
+
+    const heading = document.createElement("span");
+    heading.className = "doc-heading";
+    heading.textContent = doc[state.lang] || doc.fr;
+
+    main.append(kicker, heading);
+
+    const badge = document.createElement("span");
+    badge.className = "doc-badge";
+    badge.textContent = tr("openDoc");
+
+    btn.append(main, badge);
+    btn.onclick = () => openDocModal(doc);
+    docList.appendChild(btn);
+  });
+
+  box.appendChild(docList);
+}
+
+$("closeDocBtn").onclick = () => { $("docOverlay").hidden = true; currentDoc = null; };
+$("printPdfBtn").onclick = () => window.print();
+$("downloadPdfBtn").onclick = () => downloadCurrentDocPdf();
+$("docOverlay").addEventListener("click", (e) => {
+  if (e.target === $("docOverlay")) { $("docOverlay").hidden = true; currentDoc = null; }
+});
+
+document.querySelectorAll(".lang button").forEach((b) => { b.onclick = () => applyLang(b.dataset.lang); });
+$("lockBtn").onclick = () => { state.level = null; $("panel").hidden = true; window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+applyLang("fr");
+</script>
+</body>
+</html>
