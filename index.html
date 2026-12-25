@@ -147,6 +147,8 @@ html[lang="ar"] .b-h{font-family:Tajawal,sans-serif;font-weight:800}
 .b-tab td,.b-tab th{border:1.5px solid var(--acc);padding:8px 14px;text-align:center;min-width:46px}
 .b-tab th{background:#f1f4fa}
 .b-note{background:#fff7ed;border:1px solid #f5c48a;color:#7c3d05;border-radius:8px;padding:8px 12px;margin:8px 0}
+.b-svg{margin:10px 0;text-align:center}
+.b-svg svg{max-width:100%;height:auto;background:#ffffff;border:1px solid #e4decb;border-radius:8px}
 .exo{border:1px solid #d9dee8;border-radius:12px;padding:12px 14px;margin:14px 0 6px;color:#182030}
 .exo-h{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
 .badge{font-size:12px;padding:3px 10px;border-radius:999px;color:#fff;font-weight:700}
@@ -158,7 +160,8 @@ html[lang="ar"] .b-h{font-family:Tajawal,sans-serif;font-weight:800}
 .sol>summary{cursor:pointer;list-style:none;display:inline-block;margin:6px 0;padding:8px 14px;border-radius:12px;background:#17876a;color:#fff;font-weight:700}
 .sol>summary::-webkit-details-marker{display:none}
 .sol[open]>summary{background:#0f6b53}
-.sol-body{margin-top:8px;white-space:pre-wrap;line-height:1.7;background:#f0f8f4;border-radius:10px;padding:10px 14px;color:#182030}
+.sol-body{margin-top:8px;line-height:1.7;background:#f0f8f4;border-radius:10px;padding:10px 14px;color:#182030}
+.sol-body .b-eq{text-align:start;background:#ffffff}
 
 /* نسخة PDF مخفية خارج الشاشة */
 .pdf-export{position:absolute;top:0;left:0;width:720px;background:#fff;color:#182030;z-index:-1;padding:10px}
@@ -307,7 +310,7 @@ const SUBJECTS = ["maths", "physique", "chimie"];
 const SUBJ_COLOR = { maths: "#6a48cf", physique: "#2a6db5", chimie: "#17876a" };
 
 // ===== Contenu =====
-// Chaque page est une liste de blocs : h, sub, p, eq, box, list, table, note, exo, sol.
+// Blocs : h, sub, p, eq, box, list, table, note, svg, exo, sol (sol contient une liste de blocs b).
 // Les anciennes pages en texte (physique / chimie) restent affichées telles quelles.
 const DATA = {
   tc: {
@@ -330,12 +333,12 @@ const DATA = {
               "Si a = 0 et b ≠ 0 : aucune solution, S = ∅.",
             ]},
             { t: "h", x: "3. Inéquation du premier degré" },
-            { t: "p", x: "On étudie le signe de f(x) = ax + b avec a ≠ 0. La racine est x₀ = −b / a." },
+            { t: "p", x: "On étudie le signe de ax + b avec a ≠ 0. La racine est x₀ = −b / a." },
             { t: "table", head: true, rows: [
-              ["x", "−∞", "x₀ = −b/a", "+∞"],
-              ["signe de f(x)", "signe de −a", "0", "signe de a"],
+              ["x", "−∞", "−b / a", "+∞"],
+              ["ax + b", "signe de −a", "0", "signe de a"],
             ]},
-            { t: "box", title: "Règle", x: "Si a > 0, f(x) est négative avant x₀ et positive après x₀.\nSi a < 0, les signes sont inversés." },
+            { t: "box", title: "Règle", x: "Si a > 0, ax + b est négatif avant −b/a et positif après.\nSi a < 0, les signes sont inversés." },
             { t: "h", x: "4. Quotient" },
             { t: "eq", x: "A(x) / B(x) ≥ 0   avec   B(x) ≠ 0" },
             { t: "p", x: "On étudie le signe de A(x) et de B(x) séparément, puis on applique la règle des signes. Les valeurs qui annulent B(x) sont exclues de S." },
@@ -346,65 +349,57 @@ const DATA = {
           fr: "Équations, inéquations et systèmes à deux inconnues",
           pages: [
             [
-              { t: "h", x: "I. Équations du premier degré à deux inconnues" },
-              { t: "box", title: "Définition", x: "Soient a, b et c trois réels tels que (a, b) ≠ (0, 0). On appelle équation du premier degré à deux inconnues x et y toute équation de la forme ax + by + c = 0 (ou ax + by = c). Un couple (x₀ ; y₀) ∈ ℝ² est solution si et seulement si ax₀ + by₀ + c = 0." },
-              { t: "p", x: "L'ensemble des solutions dans ℝ² est infini. Dans un repère orthogonal ou orthonormé (O ; i, j), l'ensemble des points M(x ; y) tels que ax + by + c = 0 est une droite (D). L'équation ax + by + c = 0 est dite équation cartésienne de (D)." },
-              { t: "box", title: "Propriété", x: "Le vecteur u(−b ; a) est un vecteur directeur de (D).\nSi b ≠ 0 : y = −(a/b)x − c/b (équation réduite).\nSi b = 0 : x = −c/a (droite parallèle à l'axe des ordonnées)." },
-              { t: "p", x: "Exemple résolu : déterminer deux solutions et l'équation réduite de 2x + y − 4 = 0." },
-              { t: "eq", x: "2x + y − 4 = 0  ⇔  y = −2x + 4" },
-              { t: "list", items: [
-                "Pour x = 0 : y = 4, donc (0 ; 4) est solution.",
-                "Pour x = 2 : y = 0, donc (2 ; 0) est solution.",
+              { t: "h", x: "I. Équation du premier degré à deux inconnues" },
+              { t: "box", title: "Définition", x: "a, b, c sont des réels tels que (a ; b) ≠ (0 ; 0)." },
+              { t: "eq", x: "ax + by + c = 0" },
+              { t: "p", x: "Un couple (x₀ ; y₀) est solution si :" },
+              { t: "eq", x: "a·x₀ + b·y₀ + c = 0" },
+              { t: "note", x: "L'ordre compte : (2 ; 1) et (1 ; 2) sont deux couples différents." },
+              { t: "p", x: "Cette équation admet une infinité de solutions. Pour en trouver, on choisit une valeur de x et on calcule y." },
+              { t: "h", x: "II. Exemple : résoudre 2x + y − 4 = 0" },
+              { t: "eq", x: "2x + y − 4 = 0   ⇔   y = −2x + 4" },
+              { t: "table", head: true, rows: [
+                ["x", "0", "1", "2"],
+                ["y = −2x + 4", "4", "2", "0"],
               ]},
-              { t: "note", x: "Une solution est un couple ordonné : (0 ; 4) ≠ (4 ; 0)." },
-              { t: "h", x: "II. Inéquations du premier degré à deux inconnues et demi-plans" },
-              { t: "box", title: "Théorème", x: "La droite (D) : ax + by + c = 0 partage le plan en deux demi-plans de frontière (D). Sur chacun, l'expression ax + by + c garde un signe constant, et les signes sont opposés d'un demi-plan à l'autre." },
-              { t: "p", x: "Méthode pour résoudre graphiquement ax + by + c ≤ 0 (ou <, ≥, >) :" },
-              { t: "list", items: [
-                "1. Tracer la droite frontière (D) : trait plein pour ≤ ou ≥, pointillés pour < ou >.",
-                "2. Choisir un point test A(xₐ ; yₐ) hors de (D), souvent l'origine O(0 ; 0) si c ≠ 0.",
-                "3. Calculer axₐ + byₐ + c. Si l'inéquation est vérifiée, garder le demi-plan contenant A ; sinon, l'autre demi-plan.",
-              ]},
-              { t: "p", x: "Exemple résolu : résoudre graphiquement 2x − y + 2 ≥ 0." },
-              { t: "eq", x: "(D) : 2x − y + 2 = 0  ⇔  y = 2x + 2" },
-              { t: "list", items: [
-                "(D) passe par A(0 ; 2) et B(−1 ; 0). Trait plein, car l'inégalité est large.",
-                "Test avec O(0 ; 0) : 2(0) − 0 + 2 = 2 ≥ 0, vrai.",
-                "La solution est le demi-plan fermé de frontière (D) contenant O.",
-              ]},
-              { t: "note", x: "Erreur fréquente : tester avec O(0 ; 0) quand c = 0 (la droite passe alors par l'origine). Il faut choisir un autre point, par exemple (1 ; 0)." },
-              { t: "h", x: "III. Systèmes de deux équations du premier degré à deux inconnues" },
-              { t: "box", title: "Définition", x: "Un système (S) : { ax + by = c ; a'x + b'y = c' } où a, b, c, a', b', c' sont réels. Résoudre (S) dans ℝ² consiste à trouver tous les couples (x ; y) qui vérifient simultanément les deux équations." },
-              { t: "sub", x: "1. Méthode par substitution" },
-              { t: "p", x: "On exprime une inconnue en fonction de l'autre dans une équation, puis on remplace dans l'autre." },
-              { t: "p", x: "Exemple résolu : { x + 2y = 5 ; 3x − y = 1 }" },
-              { t: "eq", x: "x = 5 − 2y  ⇒  3(5 − 2y) − y = 1  ⇔  15 − 7y = 1  ⇔  y = 2\nx = 5 − 2(2) = 1   ⇒   S = {(1 ; 2)}" },
-              { t: "sub", x: "2. Méthode par combinaison linéaire" },
-              { t: "p", x: "On multiplie les équations par des réels non nuls pour obtenir des coefficients opposés, puis on additionne membre à membre." },
-              { t: "p", x: "Exemple résolu : { 2x + 3y = 8 ; 3x − 2y = −1 }" },
-              { t: "eq", x: "(L₁ × 2) + (L₂ × 3) :  13x = 13  ⇔  x = 1\n2(1) + 3y = 8  ⇔  y = 2   ⇒   S = {(1 ; 2)}" },
+              { t: "p", x: "Les couples (0 ; 4), (1 ; 2) et (2 ; 0) sont solutions. Il y en a une infinité." },
             ],
             [
-              { t: "h", x: "IV. Méthode des déterminants (règle de Cramer)" },
-              { t: "box", title: "Définition", x: "Pour le système (S) : { ax + by = c ; a'x + b'y = c' }, on pose :" },
-              { t: "eq", x: "Δ = ab' − a'b\nΔx = cb' − c'b\nΔy = ac' − a'c" },
-              { t: "box", title: "Théorème", x: "Discussion selon Δ :" },
-              { t: "table", head: true, rows: [
-                ["Condition", "Nombre de solutions", "Ensemble S"],
-                ["Δ ≠ 0", "Une unique solution", "S = {(Δx / Δ ; Δy / Δ)}"],
-                ["Δ = 0 et (Δx ≠ 0 ou Δy ≠ 0)", "Aucune solution", "S = ∅"],
-                ["Δ = Δx = Δy = 0", "Une infinité de solutions", "S = {(x ; y) / ax + by = c}"],
+              { t: "h", x: "III. Droite associée à l'équation" },
+              { t: "box", title: "Propriété", x: "L'ensemble des points M(x ; y) qui vérifient ax + by + c = 0 est une droite (D) dans un repère." },
+              { t: "eq", x: "ax + by + c = 0   est une équation cartésienne de (D)" },
+              { t: "list", items: [
+                "Si b ≠ 0 : y = −(a/b)x − c/b (équation réduite de (D)).",
+                "Si b = 0 : x = −c/a (droite verticale).",
               ]},
-              { t: "p", x: "Remarque sur Δ = 0 : (a, b) et (a', b') sont proportionnels. Si (a, b, c) et (a', b', c') le sont aussi, les deux équations sont équivalentes et S est une droite. Sinon, les équations sont incompatibles et S = ∅." },
-              { t: "note", x: "Dans Δx, on remplace la colonne des x par (c ; c'). Dans Δy, on remplace la colonne des y par (c ; c'). Ne jamais diviser par Δ sans avoir vérifié Δ ≠ 0." },
-              { t: "h", x: "V. Interprétation géométrique" },
-              { t: "p", x: "Soient (D) : ax + by = c et (D') : a'x + b'y = c'. Les vecteurs directeurs u(−b ; a) et u'(−b' ; a') ont pour déterminant ab' − a'b = Δ." },
-              { t: "table", head: true, rows: [
-                ["Cas", "Position de (D) et (D')", "Interprétation de S"],
-                ["Δ ≠ 0", "Sécantes", "Point d'intersection I(Δx/Δ ; Δy/Δ)"],
-                ["Δ = 0 et (Δx ≠ 0 ou Δy ≠ 0)", "Strictement parallèles", "Aucun point commun"],
-                ["Δ = Δx = Δy = 0", "Confondues", "Tous les points de la droite"],
+              { t: "p", x: "Un vecteur directeur de (D) est u(−b ; a). Un vecteur normal de (D) est n(a ; b)." },
+              { t: "svg", x: '<svg viewBox="0 0 320 240" width="320" xmlns="http://www.w3.org/2000/svg" font-family="Cambria Math, serif" font-size="13"><line x1="0" y1="160" x2="320" y2="160" stroke="#1b2231" stroke-width="1.2"/><line x1="160" y1="0" x2="160" y2="240" stroke="#1b2231" stroke-width="1.2"/><text x="300" y="150" fill="#1b2231">x</text><text x="166" y="12" fill="#1b2231">y</text><text x="146" y="176" fill="#1b2231">O</text><line x1="160" y1="0" x2="280" y2="240" stroke="#2a6db5" stroke-width="2.4"/><text x="226" y="112" fill="#2a6db5">(D) : 2x + y − 4 = 0</text><circle cx="200" cy="80" r="4" fill="#d97a22"/><text x="206" y="72" fill="#1b2231">C(1 ; 2)</text><circle cx="240" cy="160" r="4" fill="#d97a22"/><text x="246" y="176" fill="#1b2231">B(2 ; 0)</text></svg>' },
+              { t: "p", x: "Exemple : 2x + y − 4 = 0 ⇔ y = −2x + 4. Le coefficient −2 est la pente de (D)." },
+              { t: "h", x: "IV. Inéquation du premier degré à deux inconnues" },
+              { t: "box", title: "Définition", x: "Une inéquation du premier degré à deux inconnues s'écrit ax + by + c ≤ 0 (ou ≥, <, >)." },
+              { t: "box", title: "Propriété", x: "La droite (D) : ax + by + c = 0 partage le plan en deux demi-plans.\nSur chaque demi-plan, ax + by + c garde un signe constant.\nLes signes sont opposés d'un demi-plan à l'autre." },
+              { t: "h", x: "Méthode" },
+              { t: "list", items: [
+                "1. Tracer (D). Trait plein si l'inégalité est large (≤ ou ≥), pointillé si elle est stricte (< ou >).",
+                "2. Choisir un point test, en général O(0 ; 0). Si O est sur (D), choisir un autre point.",
+                "3. Remplacer les coordonnées du point test dans ax + by + c et comparer à 0.",
+                "4. Si l'inégalité est vraie pour ce point, garder le demi-plan qui le contient. Sinon, garder l'autre.",
               ]},
+            ],
+            [
+              { t: "h", x: "Exemple résolu : 2x − y + 2 ≥ 0" },
+              { t: "eq", x: "(D) : 2x − y + 2 = 0   ⇔   y = 2x + 2" },
+              { t: "table", head: true, rows: [
+                ["x", "0", "−1"],
+                ["y = 2x + 2", "2", "0"],
+              ]},
+              { t: "p", x: "Points de (D) : A(0 ; 2) et B(−1 ; 0). Le trait est plein, car l'inégalité est large." },
+              { t: "p", x: "Test avec O(0 ; 0) :" },
+              { t: "eq", x: "2(0) − 0 + 2 = 2 ≥ 0   : vrai" },
+              { t: "p", x: "Donc O est solution. La solution est le demi-plan contenant O, frontière (D) comprise." },
+              { t: "svg", x: '<svg viewBox="0 0 320 240" width="320" xmlns="http://www.w3.org/2000/svg" font-family="Cambria Math, serif" font-size="13"><polygon points="80,240 200,0 320,0 320,240" fill="#2a6db5" fill-opacity="0.18"/><line x1="0" y1="160" x2="320" y2="160" stroke="#1b2231" stroke-width="1.2"/><line x1="160" y1="0" x2="160" y2="240" stroke="#1b2231" stroke-width="1.2"/><text x="300" y="150" fill="#1b2231">x</text><text x="166" y="12" fill="#1b2231">y</text><text x="146" y="176" fill="#1b2231">O</text><line x1="80" y1="240" x2="200" y2="0" stroke="#2a6db5" stroke-width="2.4"/><circle cx="160" cy="80" r="4" fill="#d97a22"/><text x="166" y="74" fill="#1b2231">A(0 ; 2)</text><circle cx="120" cy="160" r="4" fill="#d97a22"/><text x="92" y="180" fill="#1b2231">B(−1 ; 0)</text><circle cx="160" cy="160" r="3" fill="#1b2231"/><text x="230" y="60" fill="#1b2231">(D) : y = 2x + 2</text><text x="200" y="210" fill="#2a6db5">solution</text></svg>' },
+              { t: "eq", x: "S = { (x ; y) ∈ ℝ² / y ≤ 2x + 2 }" },
+              { t: "note", x: "Erreur fréquente : tester O(0 ; 0) alors que O est sur la droite. Dans ce cas, on prend un autre point, par exemple (1 ; 0)." },
             ],
           ],
         },
@@ -433,38 +428,141 @@ const DATA = {
           fr: "Exercices : équations, inéquations et systèmes à deux inconnues",
           pages: [
             [
-              { t: "exo", n: "Exercice 1", lvl: "facile", x: "Vérifier si A(2 ; −1) et B(1 ; 3) sont solutions de 3x + 2y − 4 = 0." },
-              { t: "sol", x: "Pour A : 3(2) + 2(−1) − 4 = 0, donc A est solution.\nPour B : 3(1) + 2(3) − 4 = 5 ≠ 0, donc B n'est pas solution." },
-              { t: "exo", n: "Exercice 2", lvl: "facile", x: "Écrire l'équation réduite de (D) : 4x − 2y + 6 = 0 et donner un vecteur directeur." },
-              { t: "sol", x: "4x − 2y + 6 = 0  ⇔  y = 2x + 3.\nUn vecteur directeur de ax + by + c = 0 est u(−b ; a), donc u(2 ; 4), ou u'(1 ; 2)." },
-              { t: "exo", n: "Exercice 3", lvl: "facile", x: "Résoudre dans ℝ² par substitution : { y = 2x − 1 ; 3x + y = 9 }." },
-              { t: "sol", x: "3x + (2x − 1) = 9  ⇔  x = 2, puis y = 3.\nVérification : 3(2) + 3 = 9.   S = {(2 ; 3)}." },
-              { t: "exo", n: "Exercice 4", lvl: "facile", x: "Résoudre dans ℝ² par combinaison linéaire : { x + y = 7 ; x − y = 3 }." },
-              { t: "sol", x: "Addition : 2x = 10, donc x = 5.  Soustraction : 2y = 4, donc y = 2.   S = {(5 ; 2)}." },
-              { t: "exo", n: "Exercice 5", lvl: "facile", x: "Calculer Δ, Δx et Δy pour { 2x + y = 5 ; x − 3y = −1 }, puis donner S." },
-              { t: "sol", x: "Δ = 2(−3) − 1(1) = −7.   Δx = 5(−3) − (−1)(1) = −14.   Δy = 2(−1) − 1(5) = −7.\nx = −14/−7 = 2 ;  y = −7/−7 = 1.   S = {(2 ; 1)}.\nVérification : 2(2) + 1 = 5 et 2 − 3 = −1." },
-              { t: "exo", n: "Exercice 6", lvl: "moyen", x: "Décrire précisément le demi-plan solution de x − 3y + 3 ≤ 0 dans un repère (O ; i, j)." },
-              { t: "sol", x: "(D) : x − 3y + 3 = 0 passe par A(−3 ; 0) et B(0 ; 1). L'inégalité est large : (D) est incluse (trait plein).\nTest avec O : 0 − 0 + 3 = 3, qui ne vérifie pas 3 ≤ 0.\nLa solution est le demi-plan fermé de frontière (D) ne contenant pas O." },
-              { t: "exo", n: "Exercice 7", lvl: "moyen", x: "Résoudre dans ℝ² : { 4x − 2y = 6 ; −2x + y = −3 }, puis interpréter géométriquement." },
-              { t: "sol", x: "Δ = 4(1) − (−2)(−2) = 0.   Δx = 6(1) − (−3)(−2) = 0.   Δy = 4(−3) − (−2)(6) = 0.\nLe système admet une infinité de solutions : S = {(x ; y) / 2x − y = 3}.\nGéométriquement, les deux droites sont confondues." },
-              { t: "exo", n: "Exercice 8", lvl: "moyen", x: "Résoudre dans ℝ² : { 3x − 6y = 4 ; −x + 2y = 1 }, puis interpréter géométriquement." },
-              { t: "sol", x: "Δ = 3(2) − (−1)(−6) = 0.   Δx = 4(2) − 1(−6) = 14 ≠ 0.\nLe système n'a aucune solution : S = ∅.\nGéométriquement, les deux droites sont strictement parallèles." },
-              { t: "exo", n: "Exercice 9", lvl: "moyen", x: "Déterminer le point d'intersection de (D₁) : x + y = 4 et (D₂) : 2x − y = 2, graphiquement puis par le calcul." },
-              { t: "sol", x: "(D₁) passe par (0 ; 4) et (4 ; 0). (D₂) passe par (0 ; −2) et (1 ; 0).\nPar addition : 3x = 6, donc x = 2, puis y = 2.   I(2 ; 2)." },
-              { t: "exo", n: "Exercice 10", lvl: "moyen", x: "Résoudre dans ℝ², avec x ≠ 0 et y ≠ 0 : { 1/x + 2/y = 5 ; 2/x − 1/y = 0 }." },
-              { t: "sol", x: "Posons X = 1/x et Y = 1/y : { X + 2Y = 5 ; 2X − Y = 0 }.\nY = 2X, donc X + 4X = 5, soit X = 1 et Y = 2.\nDonc x = 1 et y = 1/2.   S = {(1 ; 1/2)}.\nVérification : 1 + 2/(1/2) = 5 et 2 − 2 = 0." },
+              { t: "exo", n: "Exercice 1", lvl: "facile", x: "Le couple (2 ; −1) est-il solution de 3x + 2y − 4 = 0 ? Et le couple (1 ; 3) ?" },
+              { t: "sol", b: [
+                { t: "eq", x: "Pour (2 ; −1) : 3(2) + 2(−1) − 4 = 6 − 2 − 4 = 0" },
+                { t: "p", x: "Donc (2 ; −1) est solution." },
+                { t: "eq", x: "Pour (1 ; 3) : 3(1) + 2(3) − 4 = 3 + 6 − 4 = 5" },
+                { t: "p", x: "5 ≠ 0, donc (1 ; 3) n'est pas solution." },
+              ]},
+              { t: "exo", n: "Exercice 2", lvl: "facile", x: "Écrire l'équation réduite de 4x − 2y + 6 = 0." },
+              { t: "sol", b: [
+                { t: "eq", x: "4x − 2y + 6 = 0   ⇔   −2y = −4x − 6" },
+                { t: "eq", x: "⇔   y = 2x + 3" },
+                { t: "p", x: "Équation réduite : y = 2x + 3." },
+              ]},
+              { t: "exo", n: "Exercice 3", lvl: "facile", x: "Résoudre par substitution : { y = 2x − 1 ; 3x + y = 9 }." },
+              { t: "sol", b: [
+                { t: "eq", x: "3x + (2x − 1) = 9   ⇔   5x − 1 = 9   ⇔   5x = 10   ⇔   x = 2" },
+                { t: "eq", x: "y = 2(2) − 1 = 3" },
+                { t: "eq", x: "S = {(2 ; 3)}" },
+                { t: "p", x: "Vérification : 3(2) + 3 = 9 ✔   et   2(2) − 1 = 3 ✔" },
+              ]},
+              { t: "exo", n: "Exercice 4", lvl: "facile", x: "Résoudre par combinaison linéaire : { x + y = 7 ; x − y = 3 }." },
+              { t: "sol", b: [
+                { t: "eq", x: "(L₁) + (L₂) :   2x = 10   ⇔   x = 5" },
+                { t: "eq", x: "(L₁) − (L₂) :   2y = 4   ⇔   y = 2" },
+                { t: "eq", x: "S = {(5 ; 2)}" },
+                { t: "p", x: "Vérification : 5 + 2 = 7 ✔   et   5 − 2 = 3 ✔" },
+              ]},
+              { t: "exo", n: "Exercice 5", lvl: "facile", x: "Calculer Δ, Δx et Δy pour { 2x + y = 5 ; x − 3y = −1 }, puis résoudre le système." },
+              { t: "sol", b: [
+                { t: "eq", x: "Δ = 2(−3) − 1(1) = −6 − 1 = −7" },
+                { t: "eq", x: "Δx = 5(−3) − (−1)(1) = −15 + 1 = −14" },
+                { t: "eq", x: "Δy = 2(−1) − 1(5) = −2 − 5 = −7" },
+                { t: "eq", x: "x = Δx / Δ = −14 / −7 = 2   ;   y = Δy / Δ = −7 / −7 = 1" },
+                { t: "eq", x: "S = {(2 ; 1)}" },
+              ]},
+              { t: "exo", n: "Exercice 6", lvl: "moyen", x: "Résoudre graphiquement l'inéquation x − 3y + 3 ≤ 0 dans un repère (O ; i, j)." },
+              { t: "sol", b: [
+                { t: "eq", x: "(D) : x − 3y + 3 = 0   ⇔   y = x/3 + 1" },
+                { t: "p", x: "Points de (D) : A(0 ; 1) et B(−3 ; 0). Le trait est plein." },
+                { t: "p", x: "Test avec O(0 ; 0) :" },
+                { t: "eq", x: "0 − 3(0) + 3 = 3   ;   3 ≤ 0 est faux" },
+                { t: "p", x: "O n'est pas solution : la solution est le demi-plan au-dessus de (D)." },
+                { t: "eq", x: "S = { (x ; y) / y ≥ x/3 + 1 }" },
+              ]},
+              { t: "exo", n: "Exercice 7", lvl: "moyen", x: "Résoudre { 4x − 2y = 6 ; −2x + y = −3 }, puis interpréter géométriquement." },
+              { t: "sol", b: [
+                { t: "eq", x: "Δ = 4(1) − (−2)(−2) = 4 − 4 = 0" },
+                { t: "eq", x: "Δx = 6(1) − (−3)(−2) = 6 − 6 = 0" },
+                { t: "eq", x: "Δy = 4(−3) − (−2)(6) = −12 + 12 = 0" },
+                { t: "p", x: "Δ = Δx = Δy = 0 : une infinité de solutions." },
+                { t: "eq", x: "(L₂) × (−2) :   4x − 2y = 6, c'est (L₁)" },
+                { t: "eq", x: "S = { (x ; y) / 2x − y = 3 }" },
+                { t: "p", x: "Géométriquement, (D) et (D′) sont confondues." },
+              ]},
+              { t: "exo", n: "Exercice 8", lvl: "moyen", x: "Résoudre { 3x − 6y = 4 ; −x + 2y = 1 }, puis interpréter géométriquement." },
+              { t: "sol", b: [
+                { t: "eq", x: "Δ = 3(2) − (−1)(−6) = 6 − 6 = 0" },
+                { t: "eq", x: "Δx = 4(2) − 1(−6) = 8 + 6 = 14   ≠ 0" },
+                { t: "p", x: "Δ = 0 et Δx ≠ 0 : aucune solution." },
+                { t: "eq", x: "S = ∅" },
+                { t: "p", x: "Géométriquement, (D) et (D′) sont strictement parallèles." },
+              ]},
+              { t: "exo", n: "Exercice 9", lvl: "moyen", x: "Déterminer le point d'intersection de (D₁) : x + y = 4 et (D₂) : 2x − y = 2." },
+              { t: "sol", b: [
+                { t: "eq", x: "(L₁) + (L₂) :   3x = 6   ⇔   x = 2" },
+                { t: "eq", x: "y = 4 − 2 = 2" },
+                { t: "eq", x: "I(2 ; 2)" },
+                { t: "p", x: "Vérification : 2 + 2 = 4 ✔   et   2(2) − 2 = 2 ✔" },
+              ]},
+              { t: "exo", n: "Exercice 10", lvl: "moyen", x: "Résoudre { 1/x + 2/y = 5 ; 2/x − 1/y = 0 }, avec x ≠ 0 et y ≠ 0." },
+              { t: "sol", b: [
+                { t: "p", x: "On pose X = 1/x et Y = 1/y. Le système devient { X + 2Y = 5 ; 2X − Y = 0 }." },
+                { t: "eq", x: "2X − Y = 0   ⇔   Y = 2X" },
+                { t: "eq", x: "X + 2(2X) = 5   ⇔   5X = 5   ⇔   X = 1   et   Y = 2" },
+                { t: "eq", x: "x = 1/X = 1   ;   y = 1/Y = 1/2" },
+                { t: "eq", x: "S = {(1 ; 1/2)}" },
+                { t: "p", x: "Vérification : 1/1 + 2/(1/2) = 1 + 4 = 5 ✔   et   2/1 − 1/(1/2) = 2 − 2 = 0 ✔" },
+              ]},
             ],
             [
-              { t: "exo", n: "Exercice 11", lvl: "difficile", x: "Discuter selon le paramètre réel m le nombre de solutions de { mx + 2y = 4 ; 2x + my = 4 }, et donner la solution quand Δ ≠ 0." },
-              { t: "sol", x: "Δ = m² − 4 = (m − 2)(m + 2).   Δx = 4m − 8 = 4(m − 2).   Δy = 4m − 8 = 4(m − 2).\nSi m ≠ 2 et m ≠ −2 : x = y = 4/(m + 2), S = {(4/(m + 2) ; 4/(m + 2))}.\nSi m = 2 : les équations deviennent x + y = 2, S = {(x ; y) / x + y = 2}.\nSi m = −2 : Δ = 0 et Δx = −16 ≠ 0, donc S = ∅." },
-              { t: "exo", n: "Exercice 12", lvl: "difficile", x: "Résoudre dans ℝ² : { (x + 1)/2 − (y − 2)/3 = 1 ; 2x + 3y = 1 }." },
-              { t: "sol", x: "En multipliant la première équation par 6 : 3x − 2y = −1.\nLe système devient { 3x − 2y = −1 ; 2x + 3y = 1 }.\nΔ = 13,   Δx = −1,   Δy = 5.   S = {(−1/13 ; 5/13)}.\nVérification : 3(−1/13) − 2(5/13) = −1." },
-              { t: "exo", n: "Exercice 13", lvl: "difficile", x: "Résoudre dans ℝ² : { |x| + 2y = 4 ; 2|x| − y = 3 }." },
-              { t: "sol", x: "Posons X = |x| ≥ 0 : { X + 2y = 4 ; 2X − y = 3 }.\nΔ = −5,   ΔX = −10 ⇒ X = 2,   Δy = −5 ⇒ y = 1.\nComme |x| = 2 : x = 2 ou x = −2.   S = {(2 ; 1), (−2 ; 1)}." },
-              { t: "exo", n: "Exercice 14", lvl: "difficile", x: "Problème 1 (tarification) : dans un musée, 2 adultes et 3 enfants paient 130 DH. 3 adultes et 2 enfants paient 145 DH. Quel est le prix d'un billet adulte et d'un billet enfant ?\n(Poser x = prix adulte et y = prix enfant.)" },
-              { t: "sol", x: "{ 2x + 3y = 130 ; 3x + 2y = 145 }.   Δ = −5,   Δx = −175 ⇒ x = 35,   Δy = −100 ⇒ y = 20.\nVérification : 2(35) + 3(20) = 130 et 3(35) + 2(20) = 145.\nUn billet adulte coûte 35 DH et un billet enfant coûte 20 DH." },
-              { t: "exo", n: "Exercice 15", lvl: "difficile", x: "Problème 2 (géométrie) : le périmètre d'un rectangle est 44 cm. Si on augmente la longueur de 4 cm et qu'on diminue la largeur de 2 cm, l'aire augmente de 12 cm². Quelles sont les dimensions initiales ?" },
-              { t: "sol", x: "Soient L la longueur et l la largeur.\nPérimètre : L + l = 22.\nAire : (L + 4)(l − 2) = Ll + 12  ⇔  −L + 2l = 10.\nAddition : 3l = 32, donc l = 32/3 cm, et L = 34/3 cm.\nVérification : 2(34/3 + 32/3) = 44 cm." },
+              { t: "exo", n: "Exercice 11", lvl: "difficile", x: "Discuter, selon le réel m, le nombre de solutions de { mx + 2y = 4 ; 2x + my = 4 }. Donner la solution lorsqu'elle est unique." },
+              { t: "sol", b: [
+                { t: "eq", x: "Δ = m·m − 2·2 = m² − 4 = (m − 2)(m + 2)" },
+                { t: "eq", x: "Δx = 4·m − 2·4 = 4m − 8 = 4(m − 2)" },
+                { t: "eq", x: "Δy = m·4 − 2·4 = 4m − 8 = 4(m − 2)" },
+                { t: "p", x: "Cas 1 : m ≠ 2 et m ≠ −2, donc Δ ≠ 0. Une seule solution :" },
+                { t: "eq", x: "x = Δx / Δ = 4(m − 2) / ((m − 2)(m + 2)) = 4 / (m + 2)" },
+                { t: "eq", x: "y = Δy / Δ = 4 / (m + 2)" },
+                { t: "eq", x: "S = { (4/(m+2) ; 4/(m+2)) }" },
+                { t: "p", x: "Cas 2 : m = 2. Les deux équations deviennent 2x + 2y = 4, soit x + y = 2." },
+                { t: "eq", x: "S = { (x ; y) / x + y = 2 }" },
+                { t: "p", x: "Cas 3 : m = −2. Alors Δ = 0 et Δx = 4(−4) = −16 ≠ 0." },
+                { t: "eq", x: "S = ∅" },
+              ]},
+              { t: "exo", n: "Exercice 12", lvl: "difficile", x: "Résoudre { (x + 1)/2 − (y − 2)/3 = 1 ; 2x + 3y = 1 }." },
+              { t: "sol", b: [
+                { t: "p", x: "Multiplier la première équation par 6 pour supprimer les dénominateurs :" },
+                { t: "eq", x: "3(x + 1) − 2(y − 2) = 6   ⇔   3x + 3 − 2y + 4 = 6   ⇔   3x − 2y = −1" },
+                { t: "eq", x: "Système : { 3x − 2y = −1 ; 2x + 3y = 1 }" },
+                { t: "eq", x: "Δ = 3(3) − 2(−2) = 9 + 4 = 13" },
+                { t: "eq", x: "Δx = (−1)(3) − (1)(−2) = −3 + 2 = −1" },
+                { t: "eq", x: "Δy = 3(1) − 2(−1) = 3 + 2 = 5" },
+                { t: "eq", x: "x = −1/13   ;   y = 5/13" },
+                { t: "eq", x: "S = {(−1/13 ; 5/13)}" },
+                { t: "p", x: "Vérification : 3(−1/13) − 2(5/13) = −3/13 − 10/13 = −1 ✔" },
+              ]},
+              { t: "exo", n: "Exercice 13", lvl: "difficile", x: "Résoudre { |x| + 2y = 4 ; 2|x| − y = 3 }." },
+              { t: "sol", b: [
+                { t: "p", x: "On pose X = |x|, avec X ≥ 0. Le système devient { X + 2y = 4 ; 2X − y = 3 }." },
+                { t: "eq", x: "(L₁) + 2(L₂) :   X + 4X = 4 + 6   ⇔   5X = 10   ⇔   X = 2" },
+                { t: "eq", x: "2(2) − y = 3   ⇔   y = 1" },
+                { t: "eq", x: "|x| = 2   ⇔   x = 2  ou  x = −2" },
+                { t: "eq", x: "S = {(2 ; 1) ; (−2 ; 1)}" },
+                { t: "p", x: "Vérification avec (−2 ; 1) : |−2| + 2(1) = 4 ✔   et   2(2) − 1 = 3 ✔" },
+              ]},
+              { t: "exo", n: "Exercice 14", lvl: "difficile", x: "Problème 1 (tarification) : au musée, 2 billets adultes et 3 billets enfants coûtent 130 DH. 3 billets adultes et 2 billets enfants coûtent 145 DH. Trouver le prix d'un billet adulte et d'un billet enfant.\n(Poser x : prix d'un billet adulte ; y : prix d'un billet enfant.)" },
+              { t: "sol", b: [
+                { t: "eq", x: "{ 2x + 3y = 130 ;  3x + 2y = 145 }" },
+                { t: "eq", x: "Δ = 2(2) − 3(3) = 4 − 9 = −5" },
+                { t: "eq", x: "Δx = 130(2) − 145(3) = 260 − 435 = −175   ⇒   x = −175 / −5 = 35" },
+                { t: "eq", x: "Δy = 2(145) − 3(130) = 290 − 390 = −100   ⇒   y = −100 / −5 = 20" },
+                { t: "p", x: "Vérification : 2(35) + 3(20) = 70 + 60 = 130 ✔   et   3(35) + 2(20) = 105 + 40 = 145 ✔" },
+                { t: "p", x: "Réponse : un billet adulte coûte 35 DH, un billet enfant coûte 20 DH." },
+              ]},
+              { t: "exo", n: "Exercice 15", lvl: "difficile", x: "Problème 2 (géométrie) : le périmètre d'un rectangle est 46 cm. Si l'on augmente sa longueur de 4 cm et si l'on diminue sa largeur de 2 cm, son aire augmente de 12 cm². Trouver les dimensions initiales.\n(Poser L : longueur ; l : largeur.)" },
+              { t: "sol", b: [
+                { t: "eq", x: "Périmètre :  2(L + l) = 46   ⇔   L + l = 23" },
+                { t: "eq", x: "Aire :  (L + 4)(l − 2) = Ll + 12" },
+                { t: "eq", x: "Ll − 2L + 4l − 8 = Ll + 12   ⇔   −2L + 4l = 20   ⇔   −L + 2l = 10" },
+                { t: "eq", x: "{ L + l = 23 ;  −L + 2l = 10 }" },
+                { t: "eq", x: "(L₁) + (L₂) :   3l = 33   ⇔   l = 11" },
+                { t: "eq", x: "L = 23 − 11 = 12" },
+                { t: "p", x: "Vérification : (12 + 4)(11 − 2) = 16 × 9 = 144   et   12 × 11 + 12 = 144 ✔" },
+                { t: "p", x: "Réponse : longueur 12 cm, largeur 11 cm." },
+              ]},
             ],
           ],
         },
@@ -862,6 +960,11 @@ function blockEl(b) {
     case "p": return el("p", "b-p", b.x);
     case "eq": return el("div", "b-eq", b.x);
     case "note": return el("div", "b-note", b.x);
+    case "svg": {
+      const d = el("div", "b-svg");
+      d.innerHTML = b.x;
+      return d;
+    }
     case "box": {
       const d = el("div", "b-box");
       d.append(el("div", "b-box-t", b.title || ""), el("div", "b-box-x", b.x));
@@ -893,7 +996,11 @@ function blockEl(b) {
     }
     case "sol": {
       const det = el("details", "sol");
-      det.append(el("summary", null, tr("seeSol")), el("div", "sol-body", b.x));
+      det.appendChild(el("summary", null, tr("seeSol")));
+      const body = el("div", "sol-body");
+      if (Array.isArray(b.b)) b.b.forEach((s) => body.appendChild(blockEl(s)));
+      else body.textContent = b.x || "";
+      det.appendChild(body);
       return det;
     }
     default: return el("p", "b-p", b.x || "");
@@ -976,7 +1083,7 @@ function downloadPdf() {
       image: { type: "jpeg", quality: 0.98 },
       html2canvas: { scale: 2, useCORS: true },
       jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-      pagebreak: { mode: ["css", "legacy"], avoid: [".pdf-page", ".b-box", ".exo", "table"] },
+      pagebreak: { mode: ["css", "legacy"], avoid: [".pdf-page", ".b-box", ".exo", ".b-svg", "table"] },
     })
     .from(holder)
     .save()
