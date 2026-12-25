@@ -1,84 +1,36 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cours de M. Chlihi</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Équations, Inéquations & Systèmes — Tronc Commun</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar">
-    <div class="lang" role="group" aria-label="Langue">
-      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
-    </div>
-  </div>
-
   <header class="hero">
-    <p class="eyebrow" data-t="eyebrow"></p>
-    <h1 data-t="heroTitle"></h1>
-    <p data-t="heroSub"></p>
-    <div class="chips"><span data-t="chipMath"></span><span data-t="chipPhys"></span><span data-t="chipChem"></span></div>
-  </header>
-
-  <h2 class="section-title" data-t="chooseLevel"></h2>
-  <div class="levels" id="levels"></div>
-
-  <section class="panel" id="panel" hidden>
-    <div class="panel-head">
-      <h2 id="panelTitle"></h2>
-      <button class="close" id="lockBtn" type="button" data-t="quit"></button>
-    </div>
-    <div class="subj-tabs" id="subjTabs" role="group"></div>
-    <div class="sec-tabs" id="sectionTabs" role="group">
-      <button class="tab" type="button" data-k="week" data-t="secWeek"></button>
-      <button class="tab" type="button" data-k="lessons" data-t="secLessons"></button>
-      <button class="tab" type="button" data-k="homework" data-t="secHomework"></button>
-      <button class="tab" type="button" data-k="videos" data-t="secVideos"></button>
-    </div>
-    <div id="content"></div>
-  </section>
-
-  <section class="enrol">
-    <h2 data-t="enrolTitle"></h2>
-    <p data-t="enrolText"></p>
-    <p class="price" data-t="price"></p>
-    <a class="btn-wa" id="waLink" href="https://wa.me/" target="_blank" rel="noopener" data-t="enrolBtn"></a>
-  </section>
-</div>
-
-<!-- نافذة الرمز السري -->
-<div class="overlay" id="overlay" hidden>
-  <form class="dialog" id="codeForm" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-    <h3 id="dlgTitle"></h3>
-    <p data-t="codeHint"></p>
-    <input id="codeInput" inputmode="numeric" autocomplete="off" aria-label="code">
-    <p class="err" id="codeErr"></p>
-    <div class="row">
-      <button type="button" class="btn ghost" id="cancelBtn" data-t="cancel"></button>
-      <button type="submit" class="btn" data-t="enter"></button>
-    </div>
-  </form>
-</div>
-
-<!-- نافذة عرض الدرس أو التمارين -->
-<div class="doc-overlay" id="docOverlay" hidden role="dialog" aria-modal="true">
-  <div class="doc-modal" id="docModal">
-    <div class="doc-toolbar">
-      <h3 class="doc-toolbar-title" id="docModalTitle"></h3>
-      <div class="doc-actions">
-        <button type="button" class="act-btn pdf" id="pdfBtn" data-t="dlPdf"></button>
-        <button type="button" class="act-btn" id="printBtn" data-t="printDoc"></button>
-        <button type="button" class="act-btn" id="closeDocBtn" data-t="closeDoc"></button>
+    <div class="container">
+      <span class="badge">Tronc Commun • Cours (Benmoussa) & Série N°8</span>
+      <h1>Équations, Inéquations et Systèmes</h1>
+      <p>Résumé illustré, tableaux de signes, méthode graphique, déterminants et corrigés</p>
+      <div class="toolbar">
+        <button class="btn active" data-tab="cours">📘 Cours & Tableaux</button>
+        <button class="btn" data-tab="exercices">✍️ Exercices & Corrigés</button>
+        <input id="searchInput" type="search" placeholder="Filtrer (delta, Cramer, exercice 1...)" />
       </div>
     </div>
-    <div class="doc-viewer" id="docViewer"></div>
-  </div>
-</div>
+  </header>
 
-<script src="script.js"></script>
+  <main class="container">
+    <section id="cours" class="tab-content active"></section>
+    <section id="exercices" class="tab-content"></section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
